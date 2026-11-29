@@ -2,7 +2,7 @@
 
 ## 2026-11-29 (question-bank import and private playtest pool)
 
-- `npm test`: 61 tests pass, including bank validation, seed scheduling, private subreddit isolation and the named `playtest round end to end` test. The end-to-end test schedules a playtest record, locks ten synthetic users, finalizes after cutoff, projects results and checks counts, score and leaderboard state in Redis.
+- `npm test`: 62 tests pass, including bank validation, seed scheduling, private subreddit isolation and the named `playtest round end to end` test. The end-to-end test schedules a playtest record, locks ten synthetic users, finalizes after cutoff, projects results and checks counts, score and leaderboard state in Redis.
 - `npm run test:types`, `npm run lint` and `npm run build` pass locally.
 - `npm run bank:check` reports 0 playable and 60 rejected for the unchanged human seed TODO file and exits 1. `npm run bank:check -- content/playtest_questions.json` reports 14 playable and 0 rejected with all seven tiers covered and exits 0.
 - No production questions exist yet. No Reddit upload or post action was run for this pass.
