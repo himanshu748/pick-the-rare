@@ -2,6 +2,7 @@ import './index.css';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { InitResponse } from '../shared/contracts';
+import { roundLoadState } from '../shared/loadState';
 import type { Choice } from '../shared/rules';
 import { track } from './lib/track';
 import { sfx } from './lib/sfx';
@@ -32,6 +33,7 @@ export function App() {
   const empty = content?.state === 'no-content';
   const view = empty ? null : content;
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [pick, setPick] = useState<Choice | null>(null);
   const [prediction, setPrediction] = useState<Choice | null>(null);
@@ -54,6 +56,7 @@ export function App() {
     void track(event, details);
   }
   async function load() {
+    setLoading(true);
     try {
       const response = await fetch('/api/init');
       if (!response.ok) throw new Error('Could not load this round.');
@@ -66,6 +69,7 @@ export function App() {
       if (data.streaks?.play.lastPlayed && data.streaks.play.lastPlayed < data.day) once('return_next_day', { day: data.day });
       if (data.state === 'revealed') once('reveal_view', { day: data.day });
     } catch { setError('Could not load this round. Please retry.'); }
+    finally { setLoading(false); }
   }
   useEffect(() => {
     once('post_view');
@@ -137,6 +141,7 @@ export function App() {
     } catch { setNote('Flair is unavailable here.'); }
   }
 
+  const loadState = roundLoadState(loading, error, content !== null);
   const r = view?.receipt;
   const res = view?.result;
   const eligible = view?.state === 'revealed' && !!res?.eligible;
@@ -145,9 +150,9 @@ export function App() {
       <span className="mark" aria-hidden="true">◧</span><strong>Pick the Rare</strong>
       <button className="ghost" aria-pressed={sound} aria-label={sound ? 'Turn sound off' : 'Turn sound on'} onClick={() => setSound(sfx.toggle())}>{sound ? '♪' : '∅'}</button>
     </header>
-    {error && <section role="alert"><p>{error}</p><button onClick={() => void load()}>Reload receipt</button></section>}
+    {loadState === 'failure' && <section role="alert"><p>{error}</p><button onClick={() => void load()}>Reload receipt</button></section>}
     {empty ? <section className="hero"><p className="eyebrow">A LITTLE AGAINST THE GRAIN</p><h1>Tomorrow’s crowd starts with a question.</h1><p>The next question is being prepared by the community. No round is open yet.</p></section>
-      : !view ? <p role="status">Opening today’s round…</p> : <>
+      : loadState === 'loading' ? <p role="status">Opening today’s round…</p> : !view ? null : <>
         <p className="eyebrow">{view.dayNumber ? `DAY ${view.dayNumber} · ` : ''}{view.day} · REVEALS AT MIDNIGHT UTC</p>
         <h1>{view.question}</h1>
         {view.state === 'skipped' && <section><p>This day was skipped by the moderators. It is neutral for scores, streaks and leagues.</p><Countdown deadline={deadline} /></section>}

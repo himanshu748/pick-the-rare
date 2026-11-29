@@ -42,6 +42,10 @@ npm run bank:check -- content/playtest_questions.json
 
 Those records are never human-authored seeds and cannot be scheduled outside the private playtest subreddit.
 
+## Local browser preview
+
+Run `npm run preview` and open `http://localhost:5190/game.html` or `splash.html`. The command serves the built client with the real API routes over in-memory Redis, a fixed simulated signed-in user and a round scheduled from the playtest-only bank. The page is labelled `Local preview: simulated Reddit data`. It needs no Reddit login and is not part of the Devvit server bundle.
+
 ## Owner playtest and judge access
 
 Use Node 24.18 or newer. From this directory, the owner can run:
