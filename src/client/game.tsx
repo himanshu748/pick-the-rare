@@ -9,18 +9,21 @@ const Community = lazy(() => import('./community'));
 const letters = ['A', 'B', 'C', 'D'];
 const fmt = (points: number) => (points / 100).toFixed(2);
 
-function Countdown({ deadline }: { deadline: number }) {
+function Countdown({ deadline, onCheckReveal }: { deadline: number; onCheckReveal?: () => void }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
   const left = Math.max(0, deadline - now);
+  if (left === 0 && onCheckReveal) {
+    return <button type="button" onClick={onCheckReveal}>Check reveal</button>;
+  }
   const h = Math.floor(left / 3600000);
   const m = Math.floor((left % 3600000) / 60000);
   const s = Math.floor((left % 60000) / 1000);
-  return <p className="countdown" role="timer" aria-label="Time until the next question">
-    Next question in <b>{h}:{String(m).padStart(2, '0')}:{String(s).padStart(2, '0')}</b>
+  return <p className="countdown" role="timer" aria-label={onCheckReveal ? 'Time until voting closes' : 'Time until the next question'}>
+    {onCheckReveal ? 'Voting closes in ' : 'Next question in '}<b>{h}:{String(m).padStart(2, '0')}:{String(s).padStart(2, '0')}</b>
   </p>;
 }
 
@@ -39,7 +42,11 @@ export function App() {
   const [subscribed, setSubscribed] = useState(false);
   const [flair, setFlair] = useState<{ optedIn: boolean; text: string | null } | null>(null);
   const fired = useRef(new Set<string>());
-  const deadline = useMemo(() => view ? view.nextOpenAt - view.serverTime + Date.now() : 0, [view]);
+  const deadline = useMemo(() => {
+    if (!view) return 0;
+    const target = view.state === 'open' ? view.closesAt : view.nextOpenAt;
+    return Date.now() + (target - view.serverTime);
+  }, [view]);
 
   function once(event: Parameters<typeof track>[0], details = {}) {
     if (fired.current.has(event)) return;
@@ -168,6 +175,7 @@ export function App() {
             <p>{r.prediction === null ? 'Prediction skipped.' : `You predicted ${letters[r.prediction]} would be most popular.`}</p>
             <div className="sealed" aria-hidden="true">▥ ▥ ▥ ▥</div>
             <p>The crowd is still deciding. Results reveal after midnight UTC.</p>
+            <Countdown deadline={deadline} onCheckReveal={() => void load()} />
             <p className="small">Sealed illustration · no live vote data</p>
           </section>}
           {view.state === 'finalizing' && <section><h2>Counting the final choices.</h2><p>This round is closed. Check back for the reveal.</p><button onClick={() => void load()}>Check reveal</button></section>}
