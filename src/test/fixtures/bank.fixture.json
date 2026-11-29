@@ -1,0 +1,289 @@
+[
+  {
+    "id": "fixture-t1-1",
+    "question": "[TEST FIXTURE] Tier 1 choice 1: which one would you keep?",
+    "answers": [
+      "T1Q1 first",
+      "T1Q1 second",
+      "T1Q1 third",
+      "T1Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 1,
+    "approved": true
+  },
+  {
+    "id": "fixture-t1-2",
+    "question": "[TEST FIXTURE] Tier 1 choice 2: which one would you keep?",
+    "answers": [
+      "T1Q2 first",
+      "T1Q2 second",
+      "T1Q2 third",
+      "T1Q2 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 1,
+    "approved": true
+  },
+  {
+    "id": "fixture-t2-1",
+    "question": "[TEST FIXTURE] Tier 2 choice 1: which one would you keep?",
+    "answers": [
+      "T2Q1 first",
+      "T2Q1 second",
+      "T2Q1 third",
+      "T2Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 2,
+    "approved": true
+  },
+  {
+    "id": "fixture-t2-2",
+    "question": "[TEST FIXTURE] Tier 2 choice 2: which one would you keep?",
+    "answers": [
+      "T2Q2 first",
+      "T2Q2 second",
+      "T2Q2 third",
+      "T2Q2 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 2,
+    "approved": true
+  },
+  {
+    "id": "fixture-t3-1",
+    "question": "[TEST FIXTURE] Tier 3 choice 1: which one would you keep?",
+    "answers": [
+      "T3Q1 first",
+      "T3Q1 second",
+      "T3Q1 third",
+      "T3Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 3,
+    "approved": true
+  },
+  {
+    "id": "fixture-t3-2",
+    "question": "[TEST FIXTURE] Tier 3 choice 2: which one would you keep?",
+    "answers": [
+      "T3Q2 first",
+      "T3Q2 second",
+      "T3Q2 third",
+      "T3Q2 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 3,
+    "approved": true
+  },
+  {
+    "id": "fixture-t4-1",
+    "question": "[TEST FIXTURE] Tier 4 choice 1: which one would you keep?",
+    "answers": [
+      "T4Q1 first",
+      "T4Q1 second",
+      "T4Q1 third",
+      "T4Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 4,
+    "approved": true
+  },
+  {
+    "id": "fixture-t4-2",
+    "question": "[TEST FIXTURE] Tier 4 choice 2: which one would you keep?",
+    "answers": [
+      "T4Q2 first",
+      "T4Q2 second",
+      "T4Q2 third",
+      "T4Q2 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 4,
+    "approved": true
+  },
+  {
+    "id": "fixture-t5-1",
+    "question": "[TEST FIXTURE] Tier 5 choice 1: which one would you keep?",
+    "answers": [
+      "T5Q1 first",
+      "T5Q1 second",
+      "T5Q1 third",
+      "T5Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 5,
+    "approved": true
+  },
+  {
+    "id": "fixture-t5-2",
+    "question": "[TEST FIXTURE] Tier 5 choice 2: which one would you keep?",
+    "answers": [
+      "T5Q2 first",
+      "T5Q2 second",
+      "T5Q2 third",
+      "T5Q2 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 5,
+    "approved": true
+  },
+  {
+    "id": "fixture-t6-1",
+    "question": "[TEST FIXTURE] Tier 6 choice 1: which one would you keep?",
+    "answers": [
+      "T6Q1 first",
+      "T6Q1 second",
+      "T6Q1 third",
+      "T6Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 6,
+    "approved": true
+  },
+  {
+    "id": "fixture-t6-2",
+    "question": "[TEST FIXTURE] Tier 6 choice 2: which one would you keep?",
+    "answers": [
+      "T6Q2 first",
+      "T6Q2 second",
+      "T6Q2 third",
+      "T6Q2 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 6,
+    "approved": true
+  },
+  {
+    "id": "fixture-t7-1",
+    "question": "[TEST FIXTURE] Tier 7 choice 1: which one would you keep?",
+    "answers": [
+      "T7Q1 first",
+      "T7Q1 second",
+      "T7Q1 third",
+      "T7Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 7,
+    "approved": true
+  },
+  {
+    "id": "fixture-t7-2",
+    "question": "[TEST FIXTURE] Tier 7 choice 2: which one would you keep?",
+    "answers": [
+      "T7Q2 first",
+      "T7Q2 second",
+      "T7Q2 third",
+      "T7Q2 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 7,
+    "approved": true
+  },
+  {
+    "id": "invalid-1",
+    "question": "[TEST FIXTURE] Tier 1 choice 1: which one would you keep?",
+    "answers": [
+      "T1Q1 first",
+      "T1Q1 second",
+      "T1Q1 third",
+      "T1Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 1,
+    "approved": false
+  },
+  {
+    "id": "invalid-2",
+    "question": "TODO placeholder",
+    "answers": [
+      "T1Q1 first",
+      "T1Q1 second",
+      "T1Q1 third",
+      "T1Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 1,
+    "approved": true
+  },
+  {
+    "id": "fixture-t1-1",
+    "question": "[TEST FIXTURE] Tier 1 choice 1: which one would you keep?",
+    "answers": [
+      "T1Q1 first",
+      "T1Q1 second",
+      "T1Q1 third",
+      "T1Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 1,
+    "approved": true
+  },
+  {
+    "id": "invalid-4",
+    "question": "[TEST FIXTURE] TIER 1 CHOICE 2: WHICH ONE WOULD YOU KEEP?",
+    "answers": [
+      "T1Q1 first",
+      "T1Q1 second",
+      "T1Q1 third",
+      "T1Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 1,
+    "approved": true
+  },
+  {
+    "id": "invalid-5",
+    "question": "[TEST FIXTURE] Tier 1 choice 1: which one would you keep?",
+    "answers": [
+      "T1Q1 first",
+      "T1Q1 second",
+      "T1Q1 third",
+      "T1Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 1,
+    "approved": true,
+    "extra": true
+  },
+  {
+    "id": "invalid-6",
+    "question": "[TEST FIXTURE] Tier 1 choice 1: which one would you keep?",
+    "answers": [
+      "T1Q1 first",
+      "T1Q1 second",
+      "T1Q1 third",
+      "T1Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 8,
+    "approved": true
+  },
+  {
+    "id": "invalid-7",
+    "question": "[TEST FIXTURE] Tier 1 choice 1: which one would you keep?",
+    "answers": [
+      "same",
+      " Same ",
+      "third",
+      "fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 1,
+    "approved": true
+  },
+  {
+    "id": "invalid-8",
+    "question": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "answers": [
+      "T1Q1 first",
+      "T1Q1 second",
+      "T1Q1 third",
+      "T1Q1 fourth"
+    ],
+    "author": "TEST FIXTURE",
+    "tier": 1,
+    "approved": true
+  }
+]

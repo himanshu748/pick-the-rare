@@ -24,6 +24,24 @@ Sharing is explicit: the result comment posts as the user only on tap, with a co
 
 The [archived private sample post](https://www.reddit.com/r/pick_the_rare_dev/comments/1y0ye2w/) previously showed a sealed receipt and a correct one-participant reveal on v0.0.3, as recorded in the verification log. Current judge access and multi-player scoring on Reddit still need verification.
 
+## Filling the question bank
+
+No production questions exist yet. `content/seed_questions.json` holds 60 authoring TODO records and must remain unchanged until the owner fills it by hand. To make the live bank playable, edit that JSON, replace the TODO text, set `approved` to true for finished records, then run:
+
+```sh
+npm run bank:check
+```
+
+The checker reports playable and rejected records, duplicate ids or question text and tier coverage. It exits nonzero until every record is valid and all seven tiers have at least one playable question. After it passes, use the repo's private upload flow and verify the round privately before any public release.
+
+`content/playtest_questions.json` is separate. It holds owner-approved AI-drafted records labelled `AI-assisted playtest draft` for `r/pick_the_rare_dev` only. Check it with:
+
+```sh
+npm run bank:check -- content/playtest_questions.json
+```
+
+Those records are never human-authored seeds and cannot be scheduled outside the private playtest subreddit.
+
 ## Owner playtest and judge access
 
 Use Node 24.18 or newer. From this directory, the owner can run:

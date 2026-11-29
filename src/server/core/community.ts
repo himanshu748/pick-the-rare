@@ -5,6 +5,9 @@ import {
   type CommunityView, type Submission,
 } from '../../shared/community';
 import { ukey } from './progress';
+import { seedBank } from './seedBank';
+import { context } from '@devvit/web/server';
+import { playtestPool, privatePlaytestSubreddit } from './playtestBank';
 
 const DAY = 86400000;
 const QUEUE = 'cc:v1:queue';
@@ -213,7 +216,9 @@ async function frozenOrder(redis: RedisClient, monday: string): Promise<string[]
 // Materializes each unscheduled day of the week. Ballot-frozen candidates rank
 // first; questions approved after the freeze follow in approval order so a
 // moderator reschedule can still fill empty days.
-export async function ensureWeekSchedule(redis: RedisClient, monday: string): Promise<void> {
+export type SchedulePools = { seeds?: readonly Question[]; playtest?: readonly Question[] };
+
+export async function ensureWeekSchedule(redis: RedisClient, monday: string, pools: SchedulePools = {}): Promise<void> {
   const order = await frozenOrder(redis, monday);
   for (const { member } of await redis.zRange(APPROVED, 0, -1)) {
     if (!order.includes(member)) order.push(member);
@@ -233,18 +238,41 @@ export async function ensureWeekSchedule(redis: RedisClient, monday: string): Pr
       picked = sub;
       break;
     }
-    if (picked) {
-      const question: Question = {
+    let seed: Question | null = null;
+    if (!picked) {
+      const seeds = pools.seeds ?? seedBank.playable;
+      const playtest = context.subredditName?.toLowerCase() === privatePlaytestSubreddit
+        ? pools.playtest ?? playtestPool.playable
+        : [];
+      for (const candidate of [...seeds, ...playtest]) {
+        if (candidate.tier !== want) continue;
+        const key = claimedKey(candidate.id);
+        const existing = await redis.get(key);
+        if (existing && existing !== day) continue;
+        if (!existing) {
+          const claimed = await redis.set(key, day, { nx: true });
+          if (!claimed) continue;
+          await redis.expire(key, 120 * DAY / 1000);
+        }
+        seed = candidate;
+        break;
+      }
+    }
+    if (picked || seed) {
+      const question: Question = picked ? {
         id: picked.id, question: picked.question, answers: [...picked.answers],
         author: picked.author || 'a former member', tier: want, approved: true,
-      };
-      const snapshot: Schedule = { day, question, subId: picked.id };
+      } : { ...(seed as Question), answers: [...(seed as Question).answers] };
+      const id = picked?.id ?? question.id;
+      const snapshot: Schedule = { day, question, subId: id };
       await redis.set(scheduleKey(day), JSON.stringify(snapshot));
-      picked.state = 'scheduled';
-      picked.history.push({ at: Date.now(), action: `scheduled:${day}`, actor: 'system' });
-      await redis.set(subKey(picked.id), JSON.stringify(picked));
-      await redis.zRem(APPROVED, [picked.id]);
-      await audit(redis, `scheduled:${day}`, picked.id, 'system');
+      if (picked) {
+        picked.state = 'scheduled';
+        picked.history.push({ at: Date.now(), action: `scheduled:${day}`, actor: 'system' });
+        await redis.set(subKey(picked.id), JSON.stringify(picked));
+        await redis.zRem(APPROVED, [picked.id]);
+      }
+      await audit(redis, `scheduled:${day}`, id, 'system');
     } else {
       const empty: Schedule = { day, none: true, reason: 'no-approved-content' };
       await redis.set(scheduleKey(day), JSON.stringify(empty));

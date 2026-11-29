@@ -8,6 +8,8 @@ import { project } from '../core/progress';
 import { key } from '../core/round';
 import { cutoff, utcDay } from '../../shared/rules';
 import { weekKey } from '../../shared/streak';
+import { seedBank } from '../core/seedBank';
+import { playtestPool } from '../core/playtestBank';
 export const menu = new Hono();
 const toast = (showToast: string) => ({ showToast } satisfies UiResponse);
 async function dayOf(): Promise<{ day: string; gate: string | undefined } | { error: string }> {
@@ -93,6 +95,12 @@ menu.post('/reschedule-week', async c => {
   if (cleared) await ensureWeekSchedule(redis, monday);
   const counts = await queueCounts(redis);
   return c.json<UiResponse>(toast(`${cleared ? `Rescheduled ${cleared} day(s).` : 'Nothing to reschedule.'} Queue: ${counts.pending} pending, ${counts.approved} approved.`));
+});
+
+menu.post('/bank-check', async c => {
+  const missing = [1, 2, 3, 4, 5, 6, 7].filter(n => !seedBank.byTier[n as keyof typeof seedBank.byTier]);
+  const coverage = missing.length ? `Tiers without questions: ${missing.join(', ')}.` : 'All 7 tiers covered.';
+  return c.json<UiResponse>(toast(`Live bank: ${seedBank.playable.length} playable, ${seedBank.rejected.length} rejected. Playtest-only bank: ${playtestPool.playable.length} playable. ${coverage}`));
 });
 menu.post('/inspect', async c => {
   const found = await dayOf();

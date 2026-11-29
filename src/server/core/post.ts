@@ -2,6 +2,7 @@ import { context, reddit, redis } from '@devvit/web/server';
 import { cutoff, tier, validQuestion, type Question } from '../../shared/rules';
 import { dayNumber, weekKey } from '../../shared/streak';
 import { ensureWeekSchedule, markUsed, scheduledEntry } from './community';
+import { privatePlaytestSubreddit } from './playtestBank';
 import { project } from './progress';
 import { key, rounds, type Round } from './round';
 import { appSettings } from './settings';
@@ -14,7 +15,6 @@ const sample: Question = {
   author: 'AI-assisted playtest sample', tier: 1, approved: true,
 };
 
-const privatePlaytestSubreddit = 'pick_the_rare_dev';
 const privateSampleClaim = 'cc:v1:playtest-sample-claim';
 const roundsIndex = 'cc:v1:rounds';
 const inspection = 'Post creation needs inspection before retrying.';
@@ -121,7 +121,7 @@ export async function createPost({ includePrivateSample = false } = {}): Promise
   const { question, subId, privateSample } = resolved;
   const cfg = await appSettings();
   const n = dayNumber(day, cfg.startDate);
-  const playtest = subId === null;
+  const playtest = subId === null || question.id.startsWith('playtest-');
   const title = `${n ? `Day ${n}` : 'Day'} · ${question.question}${playtest ? ' · Playtest sample' : ''}`.slice(0, 300);
   // Only one caller can reserve the non-transactional Reddit operation. A
   // lost reply leaves the intent in creating state for operator inspection.

@@ -1,0 +1,188 @@
+{
+  "label": "PLAYTEST ONLY",
+  "note": "AI-drafted questions approved by the owner on 2026-11-29 for the private playtest subreddit only. Not human-authored. Never part of content/seed_questions.json or any public round.",
+  "records": [
+    {
+      "id": "playtest-001",
+      "question": "Which season would you delete from the year?",
+      "answers": [
+        "Spring",
+        "Summer",
+        "Autumn",
+        "Winter"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 1,
+      "approved": true
+    },
+    {
+      "id": "playtest-002",
+      "question": "You get one free hour today. Where does it go?",
+      "answers": [
+        "Sleep",
+        "A walk outside",
+        "A screen",
+        "Cooking something"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 2,
+      "approved": true
+    },
+    {
+      "id": "playtest-003",
+      "question": "Which seat do you take in an empty cinema?",
+      "answers": [
+        "Front row",
+        "Dead centre",
+        "Back row",
+        "Aisle near the exit"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 3,
+      "approved": true
+    },
+    {
+      "id": "playtest-004",
+      "question": "Which chore would you happily do forever?",
+      "answers": [
+        "Washing dishes",
+        "Folding laundry",
+        "Taking out the bins",
+        "Vacuuming"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 4,
+      "approved": true
+    },
+    {
+      "id": "playtest-005",
+      "question": "Pick a superpower with a catch.",
+      "answers": [
+        "Flight, walking speed only",
+        "Invisible, only when alone",
+        "Mind reading, pets only",
+        "Time travel, ten seconds back"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 5,
+      "approved": true
+    },
+    {
+      "id": "playtest-006",
+      "question": "Which snack survives the trip home from the shop?",
+      "answers": [
+        "Crisps",
+        "Chocolate",
+        "Fruit",
+        "Biscuits"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 6,
+      "approved": true
+    },
+    {
+      "id": "playtest-007",
+      "question": "Which direction do you walk in a city you have never seen?",
+      "answers": [
+        "Toward the tallest building",
+        "Toward the water",
+        "Toward the noise",
+        "Away from the crowd"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 7,
+      "approved": true
+    },
+    {
+      "id": "playtest-008",
+      "question": "Which small sound is the most satisfying?",
+      "answers": [
+        "A can opening",
+        "Rain on a window",
+        "A keyboard clacking",
+        "A page turning"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 1,
+      "approved": true
+    },
+    {
+      "id": "playtest-009",
+      "question": "You must give up one for a month.",
+      "answers": [
+        "Music",
+        "Sweets",
+        "Hot showers",
+        "Social media"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 2,
+      "approved": true
+    },
+    {
+      "id": "playtest-010",
+      "question": "Which tab do you close last?",
+      "answers": [
+        "Email",
+        "A video paused halfway",
+        "A shopping cart",
+        "An article you will not read"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 3,
+      "approved": true
+    },
+    {
+      "id": "playtest-011",
+      "question": "Which weather makes the best day off?",
+      "answers": [
+        "Clear and cold",
+        "Warm and windy",
+        "Steady rain",
+        "Thick fog"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 4,
+      "approved": true
+    },
+    {
+      "id": "playtest-012",
+      "question": "Pick a corner of the map to explore first.",
+      "answers": [
+        "Top left",
+        "Top right",
+        "Bottom left",
+        "Bottom right"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 5,
+      "approved": true
+    },
+    {
+      "id": "playtest-013",
+      "question": "Which is the right way to eat a sandwich?",
+      "answers": [
+        "Cut in triangles",
+        "Cut in rectangles",
+        "Left whole",
+        "Open, one half at a time"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 6,
+      "approved": true
+    },
+    {
+      "id": "playtest-014",
+      "question": "Which hour of the day belongs to you?",
+      "answers": [
+        "Before sunrise",
+        "Mid-morning",
+        "Late afternoon",
+        "After midnight"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 7,
+      "approved": true
+    }
+  ]
+}
