@@ -74,6 +74,13 @@
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/reschedule-week"
+      },
+      {
+        "label": "Check question bank",
+        "description": "Report playable and rejected seed-bank records plus tier coverage.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/bank-check"
       }
     ]
   },

@@ -7,6 +7,7 @@ import { ensureWeekSchedule, loadSub, review, scheduledQuestion, submit } from '
 import { createPost } from './post';
 import { key } from './round';
 import { menu } from '../routes/menu';
+import { playtestPool } from './playtestBank';
 
 const privateTest = createDevvitTest({ subredditName: 'pick_the_rare_dev' });
 const otherSubredditTest = createDevvitTest({ subredditName: 'daily_games' });
@@ -16,25 +17,31 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-privateTest('an empty private install can create the labeled moderator sample', async () => {
+
+async function exhaustPlaytestPool(day = 'exhausted') {
+  for (const question of playtestPool.playable) {
+    await redis.set(`cc:v1:claimed:${question.id}`, day);
+  }
+}
+
+privateTest('an empty private install can create a labelled playtest-pool round', async () => {
   const day = new Date().toISOString().slice(0, 10);
   const post = vi.spyOn(reddit, 'submitCustomPost').mockResolvedValue({ id: 't3_sample' } as unknown as Awaited<ReturnType<typeof reddit.submitCustomPost>>);
 
-  expect(await createPost()).toBeNull();
-  expect(await scheduledQuestion(redis, day)).toBe('none');
-  expect(post).not.toHaveBeenCalled();
+  expect(await createPost()).toBe('t3_sample');
+  expect(post).toHaveBeenCalledWith(expect.objectContaining({
+    postData: expect.objectContaining({ playtest: true, author: 'AI-assisted playtest draft' }),
+  }));
+  const scheduled = await scheduledQuestion(redis, day);
+  expect(scheduled && scheduled !== 'none' && scheduled.id.startsWith('playtest-')).toBe(true);
 
   const response = await menu.request('/post-create', { method: 'POST' });
   expect(await response.json()).toEqual({ navigateTo: 'https://www.reddit.com/comments/sample' });
-  expect(post).toHaveBeenCalledWith(expect.objectContaining({
-    postData: expect.objectContaining({ playtest: true, author: 'AI-assisted playtest sample' }),
-  }));
-  expect(await scheduledQuestion(redis, day)).toBe('none');
+  expect(post).toHaveBeenCalledTimes(1);
 
   await redis.del(key(day, 'round'));
   await menu.request('/post-create', { method: 'POST' });
   expect(post).toHaveBeenCalledTimes(1);
-  expect(await redis.get(key(day, 'round'))).toBeDefined();
 });
 
 otherSubredditTest('the moderator action preserves a no-content day in other subreddits', async () => {
@@ -71,6 +78,7 @@ function postFixture(id: `t3_${string}`): Awaited<ReturnType<typeof reddit.submi
 
 privateTest('a failed first-play reservation leaves the private sample available for retry', async () => {
   const day = mockClock();
+  await exhaustPlaytestPool();
   const claimKey = 'cc:v1:playtest-sample-claim';
   const intentKey = key(day, 'post-intent');
   const post = vi.spyOn(reddit, 'submitCustomPost').mockResolvedValue(postFixture('t3_retry'));
@@ -106,6 +114,7 @@ privateTest('a failed first-play reservation leaves the private sample available
 
 privateTest('an ambiguous submission keeps the sample claim and the post intent for inspection', async () => {
   const day = mockClock();
+  await exhaustPlaytestPool();
   const post = vi.spyOn(reddit, 'submitCustomPost').mockRejectedValue(new Error('Reddit response lost'));
 
   await expect(createPost({ includePrivateSample: true })).rejects.toThrow('Reddit response lost');
