@@ -46,6 +46,10 @@ async function reservePrivateSample(intentKey: string, intent: PostIntent): Prom
   }
 }
 
+async function logOnce(day: string, kind: string, line: string): Promise<void> {
+  if (await redis.set(key(day, `log:${kind}`), '1', { nx: true })) console.log(line);
+}
+
 async function finishPostIndex(day: string, postId: string): Promise<string> {
   const roundKey = key(day, 'round');
   const intentKey = key(day, 'post-intent');
@@ -77,6 +81,7 @@ async function finishPostIndex(day: string, postId: string): Promise<string> {
     const result = await tx.exec();
     ended = true;
     if (!result?.length) throw new Error('Post indexing changed. Retry the creation action.');
+    await logOnce(day, 'opened', `round opened day=${day} postId=${postId} questionId=${round.question.id}`);
     return postId;
   } finally {
     if (!ended) {
@@ -117,7 +122,10 @@ export async function createPost({ includePrivateSample = false } = {}): Promise
   const existing = await existingPost(day);
   if (existing) return existing;
   const resolved = await resolveQuestion(day, includePrivateSample);
-  if (!resolved) return null;
+  if (!resolved) {
+    await logOnce(day, 'no-content', `no-content day=${day} reason=no-approved-content`);
+    return null;
+  }
   const { question, subId, privateSample } = resolved;
   const cfg = await appSettings();
   const n = dayNumber(day, cfg.startDate);
@@ -152,7 +160,11 @@ export async function dailyTick() {
   const due = await redis.zRange(roundsIndex, 0, 0);
   const first = due[0];
   if (first && Date.now() >= cutoff(first.member)) {
-    await rounds(redis).finalize(first.member);
+    const counts = await rounds(redis).finalize(first.member);
+    if (counts) {
+      const total = counts.reduce((sum, count) => sum + count, 0);
+      await logOnce(first.member, 'finalized', `round finalized day=${first.member} totalParticipants=${total}`);
+    }
     // Exactly-once projections; a throw here keeps the day indexed for retry.
     await project(redis, first.member);
     await redis.zRem(roundsIndex, [first.member]);

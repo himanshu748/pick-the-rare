@@ -10,7 +10,9 @@ import { cutoff, utcDay } from '../../shared/rules';
 import { weekKey } from '../../shared/streak';
 import { seedBank } from '../core/seedBank';
 import { playtestPool } from '../core/playtestBank';
+import { moderatorLog } from './moderatorLog';
 export const menu = new Hono();
+menu.use('*', moderatorLog);
 const toast = (showToast: string) => ({ showToast } satisfies UiResponse);
 async function dayOf(): Promise<{ day: string; gate: string | undefined } | { error: string }> {
   if (!context.postId) return { error: 'This action runs from a round post.' };
