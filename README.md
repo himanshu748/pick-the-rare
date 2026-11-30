@@ -2,7 +2,11 @@
 
 A daily crowd-psychology game: choose the answer you expect the fewest people to choose, lock once, and return after midnight UTC. The approved specification is in PLAN.md.
 
-[58.5-second local demo](https://youtu.be/AJ5ZlrWMJLw) · [Local result screenshot](docs/local-reveal.png) · [Devpost project](https://devpost.com/software/pick-the-rare)
+[58.5-second local demo](https://youtu.be/AJ5ZlrWMJLw) · [Local result screenshot](docs/local-reveal.png) · [Devpost submission](https://devpost.com/software/pick-the-rare)
+
+## Submission status
+
+Pick the Rare was submitted to Reddit's Game of the Day hackathon on Devpost on 2026-11-30: https://devpost.com/software/pick-the-rare . The demo subreddit https://www.reddit.com/r/pick_the_rare_dev is public. The test post given to judges is https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/day_11_which_season_would_you_delete_from_the/ . The Devpost entry did not opt into the special prizes. The app is a private upload and is not published for review.
 
 ## How to play
 
@@ -22,7 +26,7 @@ Post-cutoff, the scheduler finalizes counts then runs projections: per-user resu
 
 Sharing is explicit: the result comment posts as the user only on tap, with a copyable spoiler-safe fallback when user actions are unavailable. Subscribe and flair are opt-in and fail gracefully. Moderator post menus cover skip, regenerate (open, unvoted rounds only), inspect and post-intent adoption, plus a backfill that finishes projections for a finalized day. Subreddit settings hold the start date and a display timezone; storage and cutoff stay UTC. Analytics sit behind one track() helper on the Journeys endpoints; receipts are expected to be denied until the app is approved.
 
-The [archived private sample post](https://www.reddit.com/r/pick_the_rare_dev/comments/1y0ye2w/) previously showed a sealed receipt and a correct one-participant reveal on v0.0.3, as recorded in the verification log. Current judge access and multi-player scoring on Reddit still need verification.
+The [archived sample post](https://www.reddit.com/r/pick_the_rare_dev/comments/1y0ye2w/) previously showed a sealed receipt and a correct one-participant reveal on v0.0.3, as recorded in the verification log. Multi-player scoring on Reddit still needs verification.
 
 ## Filling the question bank
 
@@ -32,7 +36,7 @@ No production questions exist yet. `content/seed_questions.json` holds 60 author
 npm run bank:check
 ```
 
-The checker reports playable and rejected records, duplicate ids or question text and tier coverage. It exits nonzero until every record is valid and all seven tiers have at least one playable question. After it passes, use the repo's private upload flow and verify the round privately before any public release.
+The checker reports playable and rejected records, duplicate ids or question text and tier coverage. It exits nonzero until every record is valid and all seven tiers have at least one playable question. After it passes, use the repo's private upload flow and verify the round in the demo subreddit.
 
 `content/playtest_questions.json` is separate. It holds owner-approved AI-drafted records labelled `AI-assisted playtest draft` for `r/pick_the_rare_dev` only. Check it with:
 
@@ -40,7 +44,7 @@ The checker reports playable and rejected records, duplicate ids or question tex
 npm run bank:check -- content/playtest_questions.json
 ```
 
-Those records are never human-authored seeds and cannot be scheduled outside the private playtest subreddit.
+Those records are never human-authored seeds and cannot be scheduled outside the playtest subreddit.
 
 ## Local browser preview
 
