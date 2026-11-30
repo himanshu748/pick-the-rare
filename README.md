@@ -10,7 +10,7 @@ A daily crowd-psychology game: choose the answer you expect the fewest people to
 2. Optionally predict the most popular answer for a five-point bonus. Lock your choice once. Reloading shows the sealed receipt.
 3. Reopen after midnight UTC. The final distribution and scores appear once at least ten participants have played and the round has finalized. Smaller rounds show participation only.
 
-The 58.5-second local walkthrough covers the splash, optional prediction, sealed receipt, simulated midnight and final scoring. Its on-screen label identifies the simulated Reddit account, votes and Devvit endpoints throughout. The phone-width browser checks cover opening from the splash, low-turnout reveal and signed-out handling. See the [verification log](docs/verification.md) for what was observed on Reddit.
+The 58.5-second local walkthrough covers the splash, optional prediction, sealed receipt, simulated midnight and final scoring. Its on-screen label identifies the simulated Reddit account, votes and Devvit endpoints throughout. The phone-width browser checks cover opening from the splash, low-turnout reveal and signed-out handling. See the [2026-11-30 verification entry](docs/verification.md#2026-11-30-v007-on-rpick_the_rare_dev-private) for what was observed on Reddit.
 
 ## How it works
 
