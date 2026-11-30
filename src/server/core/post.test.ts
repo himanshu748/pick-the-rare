@@ -4,7 +4,7 @@ import { afterEach, expect, vi } from 'vitest';
 import { tier, type Question } from '../../shared/rules';
 import { weekKey } from '../../shared/streak';
 import { ensureWeekSchedule, loadSub, review, scheduledQuestion, submit } from './community';
-import { createPost } from './post';
+import { createPost, dailyTick } from './post';
 import { key } from './round';
 import { menu } from '../routes/menu';
 import { playtestPool } from './playtestBank';
@@ -141,6 +141,22 @@ async function scheduledFixture(day: string): Promise<Question> {
   if (!question || question === 'none') throw new Error('Failed to schedule the test question');
   return question;
 }
+
+
+otherSubredditTest('scheduler logging is silent on a no-op tick and opens once with the question id', async () => {
+  const day = mockClock();
+  const question = await scheduledFixture(day);
+  vi.spyOn(reddit, 'submitCustomPost').mockResolvedValue(postFixture('t3_logged'));
+  const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+
+  await expect(dailyTick()).resolves.toBe('t3_logged');
+  expect(log).toHaveBeenCalledTimes(1);
+  expect(String(log.mock.calls[0]?.[0])).toContain(`questionId=${question.id}`);
+
+  log.mockClear();
+  await expect(dailyTick()).resolves.toBe('t3_logged');
+  expect(log).not.toHaveBeenCalled();
+});
 
 otherSubredditTest('an ambiguous Reddit response never causes a second submit', async () => {
   const day = mockClock();

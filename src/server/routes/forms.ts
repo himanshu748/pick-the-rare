@@ -3,8 +3,10 @@ import type { Form, UiResponse } from '@devvit/web/shared';
 import { context, reddit, redis } from '@devvit/web/server';
 import { pending, queueCounts, review } from '../core/community';
 import type { Submission } from '../../shared/community';
+import { moderatorLog } from './moderatorLog';
 
 export const forms = new Hono();
+forms.use('*', moderatorLog);
 
 function selectedValue(value: unknown): string | undefined {
   const field = Array.isArray(value) && value.length === 1 ? value[0] : value;
