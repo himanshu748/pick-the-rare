@@ -1,5 +1,15 @@
 # Verification log
 
+## 2026-11-30 (v0.0.7 on r/pick_the_rare_dev, private)
+
+- The every-minute scheduler opened the round at 00:00 UTC from the playtest-only bank.
+- Post title: "Day 11 · Which season would you delete from the year? · Playtest sample" at https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/ .
+- In the real webview the owner account picked C, predicted B and locked.
+- The sealed receipt ("C is locked. You predicted B would be most popular.") persisted after a reload.
+- The footer credited "Question by AI-assisted playtest draft".
+- Reveal is pending the 2026-12-01 00:00 UTC cutoff and will be a low-turnout reveal because one account played.
+- `devvit logs` showed only Journeys "telemetry event dropped" notices for playtest versions.
+
 ## 2026-11-29 (question-bank import and private playtest pool)
 
 - `npm test`: 62 tests pass, including bank validation, seed scheduling, private subreddit isolation and the named `playtest round end to end` test. The end-to-end test schedules a playtest record, locks ten synthetic users, finalizes after cutoff, projects results and checks counts, score and leaderboard state in Redis.
