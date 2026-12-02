@@ -159,21 +159,21 @@ export function App() {
         {view.state !== 'open' && <TodayRound />}
         {view.state === 'skipped' && <section><p>This day was skipped by the moderators. It is neutral for scores, streaks and leagues.</p><Countdown deadline={deadline} /></section>}
         {view.state !== 'skipped' && <>
-          {view.state === 'open' && !r && <p>Pick the answer you think the fewest people will choose.</p>}
+          {view.state === 'open' && !r && <p>Pick the answer you think the fewest people will choose. The vote counts stay hidden until the reveal.</p>}
           <div className="choices">{([0, 1, 2, 3] as const).map(i =>
             <button key={i} disabled={busy || !!r || view.state !== 'open'} aria-pressed={(r?.choice ?? pick) === i} onClick={() => choose(i)}>
               <span>{letters[i]}</span>{view.answers[i]}
             </button>)}
           </div>
           {!r && view.state === 'open' && <>
-            <fieldset disabled={busy}>
+            {pick !== null && <fieldset disabled={busy}>
               <legend>Optional: which will be most popular?</legend>
               <div className="prediction">{([0, 1, 2, 3] as const).map(i =>
                 <button key={i} aria-label={`Predict ${letters[i]}: ${view.answers[i]}`} aria-pressed={prediction === i} onClick={() => setPrediction(i)}>{letters[i]}</button>)}
                 <button aria-pressed={prediction === null} onClick={() => setPrediction(null)}>Skip</button>
               </div>
-            </fieldset>
-            <p className="small">Your choice and prediction cannot be changed after locking. Keys 1-4 pick, Enter locks.</p>
+            </fieldset>}
+            <p className="small">{pick === null ? 'Choose an answer to continue. Keys 1-4 pick.' : 'Your choice and prediction cannot be changed after locking. Keys 1-4 pick, Enter locks.'}</p>
             <button className="primary" disabled={pick === null || busy || !view.signedIn} onClick={() => void lock()}>{busy ? 'Saving…' : view.signedIn ? 'Lock my choice' : 'Sign in on Reddit to play'}</button>
           </>}
           {r && view.state === 'open' && <section className="receipt">
