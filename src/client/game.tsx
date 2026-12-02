@@ -6,6 +6,7 @@ import { roundLoadState } from '../shared/loadState';
 import type { Choice } from '../shared/rules';
 import { track } from './lib/track';
 import { sfx } from './lib/sfx';
+import { TodayRound } from './todayRound';
 const Community = lazy(() => import('./community'));
 const letters = ['A', 'B', 'C', 'D'];
 const fmt = (points: number) => (points / 100).toFixed(2);
@@ -155,6 +156,7 @@ export function App() {
       : loadState === 'loading' ? <p role="status">Opening today’s round…</p> : !view ? null : <>
         <p className="eyebrow">{view.dayNumber ? `DAY ${view.dayNumber} · ` : ''}{view.day} · REVEALS AT MIDNIGHT UTC</p>
         <h1>{view.question}</h1>
+        {view.state !== 'open' && <TodayRound />}
         {view.state === 'skipped' && <section><p>This day was skipped by the moderators. It is neutral for scores, streaks and leagues.</p><Countdown deadline={deadline} /></section>}
         {view.state !== 'skipped' && <>
           {view.state === 'open' && !r && <p>Pick the answer you think the fewest people will choose.</p>}

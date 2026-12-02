@@ -6,6 +6,7 @@ import { appSettings } from '../core/settings';
 import { ballotView, mine, remainingToday, submit, support, withdraw } from '../core/community';
 import { dayNumber, flairText, graceOpen, weeklyTier } from '../../shared/streak';
 import { mondayAfter, parseDraft, type CommunityView } from '../../shared/community';
+import { cutoff, validQuestion } from '../../shared/rules';
 import type { InitResponse, LeagueView, StreakView, View } from '../../shared/contracts';
 const service = rounds(redis);
 const DAY = 86400000;
@@ -18,6 +19,16 @@ async function currentRound(): Promise<Round | null> {
   const round: Round | null = raw ? JSON.parse(raw) : null;
   return round?.postId === context.postId ? round : null;
 }
+api.get('/today', async c => {
+  if (context.subredditName?.toLowerCase() !== 'pick_the_rare_dev') return c.json({ postId: null });
+  const day = new Date().toISOString().slice(0, 10);
+  const [raw, gate] = await Promise.all([redis.get(key(day, 'round')), service.gate(day)]);
+  const round: Round | null = raw ? JSON.parse(raw) : null;
+  const postId = gate === 'open' && round?.day === day && validQuestion(round.question) && /^t3_[a-z0-9]+$/i.test(round.postId)
+    && await redis.get(`cc:v1:post:${round.postId}`) === day && Date.now() < cutoff(day)
+    ? round.postId : null;
+  return c.json({ postId });
+});
 function shareText(view: View): string {
   const day = view.dayNumber ? `Day ${view.dayNumber}` : view.day;
   const lines = [`Pick the Rare · ${day}`];
