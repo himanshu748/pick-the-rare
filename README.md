@@ -4,6 +4,8 @@ A daily crowd-psychology game: choose the answer you expect the fewest people to
 
 [58.5-second local demo](https://youtu.be/AJ5ZlrWMJLw) · [Local result screenshot](docs/local-reveal.png) · [Devpost submission](https://devpost.com/software/pick-the-rare)
 
+[Devvit app listing](https://developers.reddit.com/apps/pick-the-rare) · [Open the submitted Reddit demo post](https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/day_11_which_season_would_you_delete_from_the/). From a closed round, select **Vote in today's round** or **Open past round**.
+
 ## Submission status
 
 Pick the Rare was submitted to Reddit's Game of the Day hackathon on Devpost on 2026-11-30: https://devpost.com/software/pick-the-rare . The demo subreddit https://www.reddit.com/r/pick_the_rare_dev is public. The test post given to judges is https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/day_11_which_season_would_you_delete_from_the/ . The Devpost entry did not opt into the special prizes. The app is a private upload and is not published for review.
