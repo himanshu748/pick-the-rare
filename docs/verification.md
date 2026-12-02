@@ -28,7 +28,7 @@
 
 - `npm test`: 30 tests pass, including `server/core/community`: draft validation, rate limit of three per user per day, approve/reject transitions, author-only withdraw, one immutable ballot vote with self-vote and closed-ballot rejection, frozen-order scheduling by support then approval timestamp then id, tier-matched day picks, explicit no-content snapshots and the scheduled-to-used transition.
 - `npm run test:types`, `npm run lint` and `npm run build` pass. The community UI is a lazy chunk (`dist/client/community.js`, about 6 KB raw) so the game entry budget is unchanged.
-- Deploy is blocked: `devvit upload` and `devvit apps list` now return `permission_denied` ("account banned or suspended") for `u/jhahimanshu653`, the same error playtest gave earlier. Earlier uploads succeeded this week, so the suspension is new. The live install remains v0.0.3. Unblocked by the owner via https://www.reddit.com/appeal.
+- The CLI returned `permission_denied` during this pass, so the community pipeline slice was not deployed that day. Subsequent uploads and installs succeeded.
 - Not yet verified live: submission form end to end, the review form's chained queue flow, ballot voting, schedule freezing on a real daily tick and reschedule-week after mid-week approvals.
 - API evidence: `forms` config shape (name to `/internal/` endpoint map) and `UiResponse.showForm` confirmed against the official `devvit-template-mod-tool-devvit-web` template and `@devvit/shared-types` declarations; form submits POST the raw values object.
 
