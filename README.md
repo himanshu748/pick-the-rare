@@ -1,10 +1,14 @@
 # Pick the Rare
 
+A daily Reddit crowd-psychology game: guess the least popular answer.
+[Open the submitted Reddit post](https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/).
+[Judge proof and limits](PROOF.md).
+
 A daily crowd-psychology game: choose the answer you expect the fewest people to choose, lock once, and return after midnight UTC. The approved specification is in PLAN.md.
 
 [58.5-second local demo](https://youtu.be/AJ5ZlrWMJLw) · [Local result screenshot](docs/local-reveal.png) · [Devpost submission](https://devpost.com/software/pick-the-rare)
 
-[Devvit app listing](https://developers.reddit.com/apps/pick-the-rare) · [Open the submitted Reddit demo post](https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/day_11_which_season_would_you_delete_from_the/). From a closed round, select **Vote in today's round** or **Open past round**.
+[Open the submitted Reddit demo post](https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/day_11_which_season_would_you_delete_from_the/). From a closed round, select **Open past round**. The app directory listing requires access and shows a permission error when signed out.
 
 ## Submission status
 
@@ -22,7 +26,7 @@ The 58.5-second local walkthrough covers the splash, optional prediction, sealed
 
 The game implements UTC cutoff rules, integer rarity scoring, ties, low-turnout suppression, content validation and deterministic question scheduling. Run `npm test` to check the rule, round, scoring projection, scheduling and private moderator sample paths locally.
 
-The 60 records in content/seed_questions.json are authoring TODOs, deliberately rejected by validation. No production question bank exists yet. The owner authorized one AI-assisted, explicitly labeled playtest sample on 2026-11-15; it is held separately in the server and is used only once. Picks and counters are written in one watched Redis transaction; repeated requests return the original receipt. Closing a gate precedes count aggregation, and no count/total/score is returned before a finalized reveal.
+The 60 records in `content/seed_questions.json` are authoring TODOs, deliberately rejected by validation. No production question bank exists yet. A separate one-time AI-assisted sample and a 14-record development bank are labeled as playtest content. Picks and counters are written in one watched Redis transaction; repeated requests return the original receipt. Closing a gate precedes count aggregation, and no count/total/score is returned before a finalized reveal.
 
 Post-cutoff, the scheduler finalizes counts then runs projections: per-user results, the daily leaderboard, weekly league totals, play streaks (one forgiven miss per rolling seven-day window) and the contrarian streak (reset by a loss or a missed eligible day, neutral on skipped or low-turnout days). An applied marker travels with each leaderboard write so retries cannot double-score, and a projected marker closes the day. The enriched view adds percentile, weekly league, streaks, Day N and a next-question countdown.
 
@@ -40,7 +44,7 @@ npm run bank:check
 
 The checker reports playable and rejected records, duplicate ids or question text and tier coverage. It exits nonzero until every record is valid and all seven tiers have at least one playable question. After it passes, use the repo's private upload flow and verify the round in the demo subreddit.
 
-`content/playtest_questions.json` is separate. It holds owner-approved AI-drafted records labelled `AI-assisted playtest draft` for `r/pick_the_rare_dev` only. Check it with:
+`content/playtest_questions.json` is separate. It holds 14 AI-drafted records labelled `AI-assisted playtest draft` for `r/pick_the_rare_dev` only. Check it with:
 
 ```sh
 npm run bank:check -- content/playtest_questions.json
