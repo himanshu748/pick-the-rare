@@ -184,7 +184,7 @@ export function App() {
             <p>The crowd is still deciding. Results reveal after midnight UTC.</p>
             <Countdown deadline={deadline} onCheckReveal={() => void load()} />
             <p className="small">Sealed illustration · no live vote data</p>
-            <p className="small">Want tomorrow’s crowd? Suggest a question below.</p>
+            <p className="small">Need 10 players for scoring — send this post to a friend. Want tomorrow’s crowd? Suggest a question below.</p>
           </section>}
           {view.state === 'finalizing' && <section><h2>Counting the final choices.</h2><p>This round is closed. Check back for the reveal.</p><button onClick={() => void load()}>Check reveal</button></section>}
           {view.state === 'revealed' && <section className="endcard">
