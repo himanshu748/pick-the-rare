@@ -2,7 +2,7 @@
 
 A daily Reddit crowd-psychology game: guess the least popular answer.
 
-[Open the submitted Reddit post](https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/).
+[Open the current judge post](https://www.reddit.com/r/pick_the_rare_dev/comments/1yd3ca0/day_16_which_snack_survives_the_trip_home_from/).
 
 | Claim | Evidence | How to verify |
 | --- | --- | --- |
