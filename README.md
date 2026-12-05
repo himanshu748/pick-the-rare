@@ -1,18 +1,20 @@
 # Pick the Rare
 
 A daily Reddit crowd-psychology game: guess the least popular answer.
-[Open the submitted Reddit post](https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/).
+[Open the current judge post](https://www.reddit.com/r/pick_the_rare_dev/comments/1yd3ca0/day_16_which_snack_survives_the_trip_home_from/).
 [Judge proof and limits](PROOF.md).
 
 A daily crowd-psychology game: choose the answer you expect the fewest people to choose, lock once, and return after midnight UTC. The approved specification is in PLAN.md.
 
-[58.5-second local demo](https://youtu.be/AJ5ZlrWMJLw) · [Local result screenshot](docs/local-reveal.png) · [Devpost submission](https://devpost.com/software/pick-the-rare)
+Latest live state: Day 16 is open in the playtest subreddit using explicitly labeled AI-assisted playtest content. The live low-turnout gate was verified with two owner-test votes; competitive scoring correctly stayed hidden below ten participants. Players can suggest future community questions in the game; suggestions go to moderator review rather than directly into production. No genuine multiplayer reveal or human-authored production bank exists yet.
 
-[Open the submitted Reddit demo post](https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/day_11_which_season_would_you_delete_from_the/). From a closed round, select **Open past round**. The app directory listing requires access and shows a permission error when signed out.
+[58.5-second local demo](https://youtu.be/AJ5ZlrWMJLw) · [Current judge post](https://www.reddit.com/r/pick_the_rare_dev/comments/1yd3ca0/day_16_which_snack_survives_the_trip_home_from/) · [Devpost submission](https://devpost.com/software/pick-the-rare)
+
+[Open the current judge post](https://www.reddit.com/r/pick_the_rare_dev/comments/1yd3ca0/day_16_which_snack_survives_the_trip_home_from/). From a closed round, select **Open past round**. The app directory listing requires access and shows a permission error when signed out.
 
 ## Submission status
 
-Pick the Rare was submitted to Reddit's Game of the Day hackathon on Devpost on 2026-11-30: https://devpost.com/software/pick-the-rare . The demo subreddit https://www.reddit.com/r/pick_the_rare_dev is public. The test post given to judges is https://www.reddit.com/r/pick_the_rare_dev/comments/1y8tcjo/day_11_which_season_would_you_delete_from_the/ . The Devpost entry did not opt into the special prizes. The app is a private upload and is not published for review.
+Pick the Rare was submitted to Reddit's Game of the Day hackathon on Devpost on 2026-11-30: https://devpost.com/software/pick-the-rare . The demo subreddit https://www.reddit.com/r/pick_the_rare_dev is public. The current test post given to judges is https://www.reddit.com/r/pick_the_rare_dev/comments/1yd3ca0/day_16_which_snack_survives_the_trip_home_from/ . The Devpost entry did not opt into the special prizes. The app is a private upload and is not published for review.
 
 ## How to play
 
