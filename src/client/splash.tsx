@@ -24,7 +24,8 @@ export function Splash() {
       <button className={archived ? 'ghost' : 'primary'} onClick={event => requestExpandedMode(event.nativeEvent, 'game')}>{archived ? 'Open past round' : 'Open the question'}</button>
       {!archived && <span className="ghosthand" aria-hidden="true">👆</span>}
     </div>
-    {data.playtest ? <p className="small">Playtest build</p> : null}
+    {!archived && <p className="small">Inside: play today and suggest future questions for review.</p>}
+    {data.playtest ? <p className="small">Labeled playtest question</p> : null}
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<Splash />);
