@@ -14,7 +14,7 @@ Latest live state: Day 16 is open in the playtest subreddit using explicitly lab
 
 ## Submission status
 
-Pick the Rare was submitted to Reddit's Game of the Day hackathon on Devpost on 2026-11-30: https://devpost.com/software/pick-the-rare . The demo subreddit https://www.reddit.com/r/pick_the_rare_dev is public. The current test post given to judges is https://www.reddit.com/r/pick_the_rare_dev/comments/1yd3ca0/day_16_which_snack_survives_the_trip_home_from/ . The Devpost entry did not opt into the special prizes. The app is a private upload and is not published for review.
+Pick the Rare was submitted to Reddit's Game of the Day hackathon on Devpost on 2026-11-30: https://devpost.com/software/pick-the-rare . The demo subreddit https://www.reddit.com/r/pick_the_rare_dev is public. The current test post given to judges is https://www.reddit.com/r/pick_the_rare_dev/comments/1yd3ca0/day_16_which_snack_survives_the_trip_home_from/ . The Devpost entry opts into the Feedback Awards. The app is a private upload and is not published for review.
 
 ## How to play
 
