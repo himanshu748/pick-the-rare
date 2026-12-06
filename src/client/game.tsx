@@ -115,12 +115,12 @@ export function App() {
       if (!response.ok) throw new Error(data.error);
       setContent(data);
       sfx.click();
-      once('attempt_complete', { choice: pick });
+      once('attempt_complete');
     } catch {
       const latest = await load();
       if (latest && latest.state !== 'no-content' && latest.receipt) {
         sfx.click();
-        once('attempt_complete', { choice: latest.receipt.choice });
+        once('attempt_complete');
       } else if (!latest) {
         setError('We couldn’t confirm your choice. Try locking it again to check your receipt.');
       } else if (latest.state === 'open' && latest.signedIn) {

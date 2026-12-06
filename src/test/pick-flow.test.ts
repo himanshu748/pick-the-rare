@@ -10,12 +10,13 @@ const devvit = vi.hoisted(() => ({
   navigateTo: vi.fn(),
   showShareSheet: vi.fn(),
 }));
+const analytics = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock('@devvit/web/client', () => devvit);
 vi.mock('react-dom/client', async importOriginal => {
   const client = await importOriginal<typeof import('react-dom/client')>();
   return { ...client, createRoot: (node: HTMLElement) => (mounted.root = client.createRoot(node)) };
 });
-vi.mock('../client/lib/track', () => ({ track: vi.fn() }));
+vi.mock('../client/lib/track', () => analytics);
 vi.mock('../client/community', () => ({ default: () => null }));
 
 function openRound(): View {
@@ -56,17 +57,18 @@ test('the optional prediction appears after a local pick, without casting a vote
   }
 });
 
-test.each([true, false])('a lost vote response refreshes the round (receipt saved: %s)', async saved => {
+test.each(['success', 'lost after save', 'lost before save'])('shows the right receipt state for lock: %s', async outcome => {
   vi.resetModules();
+  analytics.track.mockClear();
+  const saved = outcome !== 'lost before save';
   const open = openRound();
   const latest: View = {
     ...open,
     receipt: saved ? { choice: 0, prediction: null, acceptedAt: Date.now() } : null,
   };
-  const fetch = vi.fn()
-    .mockResolvedValueOnce(Response.json(open))
-    .mockRejectedValueOnce(new TypeError('Failed to fetch'))
-    .mockResolvedValueOnce(Response.json(latest));
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json(open));
+  if (outcome === 'success') fetch.mockResolvedValueOnce(Response.json(latest));
+  else fetch.mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce(Response.json(latest));
   vi.stubGlobal('fetch', fetch);
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   globalThis.document.body.innerHTML = '<div id="root"></div>';
@@ -75,10 +77,13 @@ test.each([true, false])('a lost vote response refreshes the round (receipt save
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
     await act(async () => globalThis.document.querySelector<HTMLButtonElement>('.choices button')?.click());
     await act(async () => globalThis.document.querySelector<HTMLButtonElement>('button.primary')?.click());
-    expect(fetch.mock.calls.map(([path]) => path)).toEqual(['/api/init', '/api/pick', '/api/init']);
+    expect(fetch.mock.calls.map(([path]) => path)).toEqual(
+      outcome === 'success' ? ['/api/init', '/api/pick'] : ['/api/init', '/api/pick', '/api/init'],
+    );
     if (saved) {
       expect(globalThis.document.querySelector('.receipt h2')?.textContent).toBe('A is locked.');
       expect(globalThis.document.querySelector('[role="alert"]')).toBeNull();
+      expect(analytics.track.mock.calls.filter(([event]) => event === 'attempt_complete')).toEqual([['attempt_complete', {}]]);
     } else {
       expect(globalThis.document.querySelector('[role="alert"]')?.textContent).toContain('Select “Lock my choice” to retry.');
       const lock = globalThis.document.querySelector<HTMLButtonElement>('button.primary');
