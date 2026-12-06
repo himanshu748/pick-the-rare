@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import type { InitResponse } from '../shared/contracts';
 import { roundLoadState } from '../shared/loadState';
 import type { Choice } from '../shared/rules';
+import { showShareSheet } from '@devvit/web/client';
 import { track } from './lib/track';
 import { sfx } from './lib/sfx';
 import { TodayRound } from './todayRound';
@@ -108,6 +109,17 @@ export function App() {
     } catch (e) { setError(e instanceof Error ? e.message : 'Save not confirmed. Reload to check your receipt.'); }
     finally { setBusy(false); }
   }
+  async function sharePost() {
+    if (busy) return;
+    setBusy(true); setNote('');
+    try {
+      await showShareSheet({
+        title: 'Pick the Rare',
+        text: 'Pick the answer you think fewest people will choose. Need 10 players for today’s reveal.',
+      });
+    } catch { setNote('Sharing is unavailable here. Use Reddit’s share control instead.'); }
+    finally { setBusy(false); }
+  }
   async function shareResult() {
     if (busy) return;
     setBusy(true); setNote('');
@@ -185,6 +197,7 @@ export function App() {
             <Countdown deadline={deadline} onCheckReveal={() => void load()} />
             <p className="small">Sealed illustration · no live vote data</p>
             <p className="small">Need 10 players for scoring — send this post to a friend. Want tomorrow’s crowd? Suggest a question below.</p>
+            <button className="primary" disabled={busy} onClick={() => void sharePost()}>{busy ? 'Opening…' : 'Share this post'}</button>
           </section>}
           {view.state === 'finalizing' && <section><h2>Counting the final choices.</h2><p>This round is closed. Check back for the reveal.</p><button onClick={() => void load()}>Check reveal</button></section>}
           {view.state === 'revealed' && <section className="endcard">
