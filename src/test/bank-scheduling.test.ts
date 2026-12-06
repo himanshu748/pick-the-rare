@@ -56,3 +56,21 @@ otherTest('the playtest pool is unreachable outside the private subreddit', asyn
   expect(await scheduledQuestion(redis, monday)).toBe('none');
   expect(await scheduledQuestion(redis, dayAt(1))).toBe('none');
 });
+
+privateTest('the demo has unique questions through Dec 17 even if all original samples are reserved', async () => {
+  const originalIds = new Set(Array.from({ length: 14 }, (_, i) => `playtest-${String(i + 1).padStart(3, '0')}`));
+  for (const id of originalIds) await redis.set(`cc:v1:claimed:${id}`, 'earlier');
+
+  await ensureWeekSchedule(redis, '2026-12-07');
+  await ensureWeekSchedule(redis, '2026-12-14');
+
+  const used = new Set<string>();
+  for (let offset = -7; offset <= 3; offset++) {
+    const question = await scheduledQuestion(redis, dayAt(offset));
+    if (!question || question === 'none') throw new Error(`No question for ${dayAt(offset)}`);
+    expect(question.author).toBe('AI-assisted playtest draft');
+    expect(originalIds.has(question.id)).toBe(false);
+    expect(used.has(question.id)).toBe(false);
+    used.add(question.id);
+  }
+});

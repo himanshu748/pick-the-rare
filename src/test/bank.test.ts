@@ -39,7 +39,7 @@ test('bank:check exits 1 on the current seed file and 0 on the playtest file', (
   expect(seed.stdout).toContain('Rejected: 60');
   const playtest = spawnSync('npm', ['run', 'bank:check', '--silent', '--', 'content/playtest_questions.json'], { encoding: 'utf8' });
   expect(playtest.status).toBe(0);
-  expect(playtest.stdout).toContain('Playable: 14');
+  expect(playtest.stdout).toContain('Playable: 25');
   expect(playtest.stdout).toContain('Rejected: 0');
-  expect(playtest.stdout).toContain('tier 7: 2');
+  expect(playtest.stdout).toContain('tier 7: 3');
 });

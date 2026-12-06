@@ -46,7 +46,7 @@ npm run bank:check
 
 The checker reports playable and rejected records, duplicate ids or question text and tier coverage. It exits nonzero until every record is valid and all seven tiers have at least one playable question. After it passes, use the repo's private upload flow and verify the round in the demo subreddit.
 
-`content/playtest_questions.json` is separate. It holds 14 AI-drafted records labelled `AI-assisted playtest draft` for `r/pick_the_rare_dev` only. Check it with:
+`content/playtest_questions.json` is separate. Its questions are labelled `AI-assisted playtest draft` for `r/pick_the_rare_dev` only. Check its count and tier coverage with:
 
 ```sh
 npm run bank:check -- content/playtest_questions.json
