@@ -1,6 +1,6 @@
 {
   "label": "PLAYTEST ONLY",
-  "note": "AI-drafted questions approved by the owner on 2026-11-29 for the private playtest subreddit only. Not human-authored. Never part of content/seed_questions.json or any public round.",
+  "note": "AI-drafted questions allowed only in r/pick_the_rare_dev under the owner's 2026-11-29 playtest exception. Not human-authored. Never part of content/seed_questions.json or production rounds.",
   "records": [
     {
       "id": "playtest-001",
@@ -182,6 +182,149 @@
       ],
       "author": "AI-assisted playtest draft",
       "tier": 7,
+      "approved": true
+    },
+    {
+      "id": "playtest-015",
+      "question": "You find a mystery button on a vending machine. What do you hope it dispenses?",
+      "answers": [
+        "A hot pretzel",
+        "A tiny rubber duck",
+        "A sticker sheet",
+        "A cold fizzy drink"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 1,
+      "approved": true
+    },
+    {
+      "id": "playtest-016",
+      "question": "What would you pin to the top of a neighborhood subreddit for a day?",
+      "answers": [
+        "Pet photos with lore",
+        "Menus from closed restaurants",
+        "The best benches in town",
+        "Local mysteries nobody solved"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 2,
+      "approved": true
+    },
+    {
+      "id": "playtest-017",
+      "question": "A video game gives you one room to decorate. What do you add first?",
+      "answers": [
+        "A window seat",
+        "A wall of plants",
+        "A floor-to-ceiling bookcase",
+        "A ridiculous chandelier"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 3,
+      "approved": true
+    },
+    {
+      "id": "playtest-018",
+      "question": "You can borrow one skill until sunset. Which one do you pick?",
+      "answers": [
+        "Read train maps instantly",
+        "Make any leftovers delicious",
+        "Sketch a stranger in ten seconds",
+        "Fix any zipper"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 4,
+      "approved": true
+    },
+    {
+      "id": "playtest-019",
+      "question": "Your favorite forum gets one permanent sound effect. When should it play?",
+      "answers": [
+        "When an old thread gets revived",
+        "When someone fixes their own typo",
+        "When a tangent becomes the main topic",
+        "When the original poster comes back"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 5,
+      "approved": true
+    },
+    {
+      "id": "playtest-020",
+      "question": "You inherit a tiny museum with space for just one collection. What do you exhibit?",
+      "answers": [
+        "Keys with no known locks",
+        "Menus from imaginary cafés",
+        "Photographs of staircases",
+        "Receipts with handwritten notes"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 6,
+      "approved": true
+    },
+    {
+      "id": "playtest-021",
+      "question": "Your city can add one unmarked door that always leads to the same place. Where should it go?",
+      "answers": [
+        "A rooftop just before sunrise",
+        "A cinema showing the same film",
+        "A kitchen with soup on the stove",
+        "A library open only during rain"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 7,
+      "approved": true
+    },
+    {
+      "id": "playtest-022",
+      "question": "You get the last slice of pizza. How do you reheat it?",
+      "answers": [
+        "In a dry skillet",
+        "In a toaster oven",
+        "In the microwave",
+        "I eat it cold"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 1,
+      "approved": true
+    },
+    {
+      "id": "playtest-023",
+      "question": "Which party game gets a group chat planning a rematch?",
+      "answers": [
+        "Draw the strangest prompt",
+        "Guess who told the story",
+        "Rank snacks without talking",
+        "Build the tallest paper tower"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 2,
+      "approved": true
+    },
+    {
+      "id": "playtest-024",
+      "question": "You get one anonymous award for a great Reddit comment. Which title would you want?",
+      "answers": [
+        "Solved a five-year-old problem",
+        "Made a stranger laugh out loud",
+        "Said it in six words",
+        "Saved everyone a search"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 3,
+      "approved": true
+    },
+    {
+      "id": "playtest-025",
+      "question": "You have five minutes at a thrift store and one shelf to check. Which one?",
+      "answers": [
+        "Old board games",
+        "Odd mugs",
+        "Used cookbooks",
+        "Camera cases"
+      ],
+      "author": "AI-assisted playtest draft",
+      "tier": 4,
       "approved": true
     }
   ]
