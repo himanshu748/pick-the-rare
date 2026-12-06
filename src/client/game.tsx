@@ -71,12 +71,16 @@ export function App() {
       const data: InitResponse = await response.json();
       setError('');
       setContent(data);
-      if (data.state === 'no-content') return;
+      if (data.state === 'no-content') return data;
       setSubscribed(!!data.subscribed);
       setFlair(data.flair ?? null);
       if (data.streaks?.play.lastPlayed && data.streaks.play.lastPlayed < data.day) once('return_next_day', { day: data.day });
       if (data.state === 'revealed') once('reveal_view', { day: data.day });
-    } catch { setError('Could not load this round. Please retry.'); }
+      return data;
+    } catch {
+      setError('Could not load this round. Please retry.');
+      return null;
+    }
     finally { setLoading(false); }
   }
   useEffect(() => {
@@ -112,7 +116,17 @@ export function App() {
       setContent(data);
       sfx.click();
       once('attempt_complete', { choice: pick });
-    } catch (e) { setError(e instanceof Error ? e.message : 'Save not confirmed. Reload to check your receipt.'); }
+    } catch {
+      const latest = await load();
+      if (latest && latest.state !== 'no-content' && latest.receipt) {
+        sfx.click();
+        once('attempt_complete', { choice: latest.receipt.choice });
+      } else if (!latest) {
+        setError('We couldn’t confirm your choice. Try locking it again to check your receipt.');
+      } else if (latest.state === 'open' && latest.signedIn) {
+        setError('Your choice isn’t locked yet. Select “Lock my choice” to retry.');
+      }
+    }
     finally { setBusy(false); }
   }
   async function sharePost() {
@@ -159,6 +173,7 @@ export function App() {
       <button className="ghost" aria-pressed={sound} aria-label={sound ? 'Turn sound off' : 'Turn sound on'} onClick={() => setSound(sfx.toggle())}>{sound ? '♪' : '∅'}</button>
     </header>
     {loadState === 'failure' && <section role="alert"><p>{error}</p><button onClick={() => void load()}>Reload receipt</button></section>}
+    {content && error && <p role="alert">{error}</p>}
     {empty ? <section className="hero"><p className="eyebrow">A LITTLE AGAINST THE GRAIN</p><h1>Tomorrow’s crowd starts with a question.</h1><p>The next question is being prepared by the community. No round is open yet.</p></section>
       : loadState === 'loading' ? <p role="status">Opening today’s round…</p> : !view ? null : <>
         <p className="eyebrow">{view.dayNumber ? `DAY ${view.dayNumber} · ` : ''}{view.day} · REVEALS AT MIDNIGHT UTC</p>
