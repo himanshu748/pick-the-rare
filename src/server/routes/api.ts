@@ -101,16 +101,7 @@ api.post('/share', async c => {
   if (!round) return c.json({ error: 'This round is unavailable.' }, 404);
   const view = await enrich(round);
   if (!view.shareText) return c.json({ error: 'Nothing to share yet.' }, 400);
-  const intentKey = key(round.day, `share:${user}`);
-  try {
-    await redis.set(intentKey, JSON.stringify({ status: 'posting', at: Date.now() }));
-    const comment = await reddit.submitComment({ id: context.postId as `t3_${string}`, text: view.shareText, runAs: 'USER' });
-    await redis.set(intentKey, JSON.stringify({ status: 'posted', at: Date.now(), commentId: comment.id }));
-    return c.json({ posted: true, commentId: comment.id });
-  } catch {
-    await redis.set(intentKey, JSON.stringify({ status: 'fallback', at: Date.now() }));
-    return c.json({ posted: false, text: view.shareText });
-  }
+  return c.json({ posted: false, text: view.shareText });
 });
 api.post('/subscribe', async c => {
   const user = context.userId;

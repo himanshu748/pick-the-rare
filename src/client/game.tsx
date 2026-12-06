@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import type { InitResponse } from '../shared/contracts';
 import { roundLoadState } from '../shared/loadState';
 import type { Choice } from '../shared/rules';
-import { showShareSheet } from '@devvit/web/client';
+import { context, navigateTo, showShareSheet } from '@devvit/web/client';
 import { track } from './lib/track';
 import { sfx } from './lib/sfx';
 import { TodayRound } from './todayRound';
@@ -30,6 +30,13 @@ function Countdown({ deadline, onCheckReveal }: { deadline: number; onCheckRevea
   </p>;
 }
 
+function ReportIssue() {
+  const subreddit = context?.subredditName;
+  if (!subreddit || !/^[a-z0-9_]+$/i.test(subreddit)) return null;
+  const url = `https://www.reddit.com/message/compose/?to=r%2F${subreddit}`;
+  return <button className="ghost" type="button" onClick={() => navigateTo(url)}>Report an issue</button>;
+}
+
 export function App() {
   const [content, setContent] = useState<InitResponse | null>(null);
   const empty = content?.state === 'no-content';
@@ -40,8 +47,7 @@ export function App() {
   const [pick, setPick] = useState<Choice | null>(null);
   const [prediction, setPrediction] = useState<Choice | null>(null);
   const [sound, setSound] = useState(sfx.enabled);
-  const [share, setShare] = useState<'idle' | 'posted' | 'copy'>('idle');
-  const [shareText, setShareText] = useState('');
+  const [showShareText, setShowShareText] = useState(false);
   const [note, setNote] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [flair, setFlair] = useState<{ optedIn: boolean; text: string | null } | null>(null);
@@ -65,12 +71,16 @@ export function App() {
       const data: InitResponse = await response.json();
       setError('');
       setContent(data);
-      if (data.state === 'no-content') return;
+      if (data.state === 'no-content') return data;
       setSubscribed(!!data.subscribed);
       setFlair(data.flair ?? null);
       if (data.streaks?.play.lastPlayed && data.streaks.play.lastPlayed < data.day) once('return_next_day', { day: data.day });
       if (data.state === 'revealed') once('reveal_view', { day: data.day });
-    } catch { setError('Could not load this round. Please retry.'); }
+      return data;
+    } catch {
+      setError('Could not load this round. Please retry.');
+      return null;
+    }
     finally { setLoading(false); }
   }
   useEffect(() => {
@@ -105,8 +115,18 @@ export function App() {
       if (!response.ok) throw new Error(data.error);
       setContent(data);
       sfx.click();
-      once('attempt_complete', { choice: pick });
-    } catch (e) { setError(e instanceof Error ? e.message : 'Save not confirmed. Reload to check your receipt.'); }
+      once('attempt_complete');
+    } catch {
+      const latest = await load();
+      if (latest && latest.state !== 'no-content' && latest.receipt) {
+        sfx.click();
+        once('attempt_complete');
+      } else if (!latest) {
+        setError('We couldn’t confirm your choice. Try locking it again to check your receipt.');
+      } else if (latest.state === 'open' && latest.signedIn) {
+        setError('Your choice isn’t locked yet. Select “Lock my choice” to retry.');
+      }
+    }
     finally { setBusy(false); }
   }
   async function sharePost() {
@@ -120,21 +140,10 @@ export function App() {
     } catch { setNote('Sharing is unavailable here. Use Reddit’s share control instead.'); }
     finally { setBusy(false); }
   }
-  async function shareResult() {
-    if (busy) return;
-    setBusy(true); setNote('');
-    try {
-      const response = await fetch('/api/share', { method: 'POST' });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error);
-      once('share_comment');
-      if (data.posted) setShare('posted');
-      else { setShare('copy'); setShareText(data.text ?? view?.shareText ?? ''); }
-    } catch (e) { setNote(e instanceof Error ? e.message : 'Sharing failed.'); }
-    finally { setBusy(false); }
-  }
   async function copyResult() {
-    try { await navigator.clipboard.writeText(shareText); setNote('Copied.'); }
+    if (!view?.shareText) return;
+    setShowShareText(true);
+    try { await navigator.clipboard.writeText(view.shareText); setNote('Copied.'); }
     catch { setNote('Select the text to copy it.'); }
   }
   async function subscribe() {
@@ -164,6 +173,7 @@ export function App() {
       <button className="ghost" aria-pressed={sound} aria-label={sound ? 'Turn sound off' : 'Turn sound on'} onClick={() => setSound(sfx.toggle())}>{sound ? '♪' : '∅'}</button>
     </header>
     {loadState === 'failure' && <section role="alert"><p>{error}</p><button onClick={() => void load()}>Reload receipt</button></section>}
+    {content && error && <p role="alert">{error}</p>}
     {empty ? <section className="hero"><p className="eyebrow">A LITTLE AGAINST THE GRAIN</p><h1>Tomorrow’s crowd starts with a question.</h1><p>The next question is being prepared by the community. No round is open yet.</p></section>
       : loadState === 'loading' ? <p role="status">Opening today’s round…</p> : !view ? null : <>
         <p className="eyebrow">{view.dayNumber ? `DAY ${view.dayNumber} · ` : ''}{view.day} · REVEALS AT MIDNIGHT UTC</p>
@@ -233,14 +243,9 @@ export function App() {
             {view.league.you && !view.league.top.some(e => e.you) && <p className="small">You: {fmt(view.league.you.points)} pts{view.league.you.rank ? ` · #${view.league.you.rank}` : ''}</p>}
           </section>}
           {view.state === 'revealed' && <>
-            {eligible && <div className="actions">
-              {share !== 'posted' && <button className="primary" disabled={busy} onClick={() => void shareResult()}>{busy ? 'Sharing…' : 'Share result as comment'}</button>}
-              {share === 'posted' && <p className="note">Result posted to the comments.</p>}
-              {share === 'copy' && <>
-                <p className="small">Comment posting is unavailable on this account. Copy your result instead:</p>
-                <textarea readOnly rows={4} value={shareText} aria-label="Shareable result text" />
-                <button onClick={() => void copyResult()}>Copy result</button>
-              </>}
+            {eligible && view.shareText && <div className="actions">
+              <button className="primary" type="button" onClick={() => void copyResult()}>Copy result</button>
+              {showShareText && <textarea readOnly rows={4} value={view.shareText} aria-label="Shareable result text" />}
             </div>}
             {!subscribed && <button className="ghost" onClick={() => void subscribe()}>Join the community for daily questions</button>}
             {flair && !flair.optedIn && flair.text && <button className="ghost" onClick={() => void optFlair(true)}>Earn flair: {flair.text}. Opt in</button>}
@@ -252,6 +257,7 @@ export function App() {
         <footer>Question by {view.author} · One pick per day · UTC cutoff</footer>
       </>}
     {content && <Suspense fallback={null}><Community signedIn={content.signedIn} /></Suspense>}
+    <ReportIssue />
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<App />);
