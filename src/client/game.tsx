@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import type { InitResponse } from '../shared/contracts';
 import { roundLoadState } from '../shared/loadState';
 import type { Choice } from '../shared/rules';
-import { showShareSheet } from '@devvit/web/client';
+import { navigateTo, showShareSheet } from '@devvit/web/client';
 import { track } from './lib/track';
 import { sfx } from './lib/sfx';
 import { TodayRound } from './todayRound';
@@ -40,8 +40,7 @@ export function App() {
   const [pick, setPick] = useState<Choice | null>(null);
   const [prediction, setPrediction] = useState<Choice | null>(null);
   const [sound, setSound] = useState(sfx.enabled);
-  const [share, setShare] = useState<'idle' | 'posted' | 'copy'>('idle');
-  const [shareText, setShareText] = useState('');
+  const [showShareText, setShowShareText] = useState(false);
   const [note, setNote] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [flair, setFlair] = useState<{ optedIn: boolean; text: string | null } | null>(null);
@@ -120,21 +119,10 @@ export function App() {
     } catch { setNote('Sharing is unavailable here. Use Reddit’s share control instead.'); }
     finally { setBusy(false); }
   }
-  async function shareResult() {
-    if (busy) return;
-    setBusy(true); setNote('');
-    try {
-      const response = await fetch('/api/share', { method: 'POST' });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error);
-      once('share_comment');
-      if (data.posted) setShare('posted');
-      else { setShare('copy'); setShareText(data.text ?? view?.shareText ?? ''); }
-    } catch (e) { setNote(e instanceof Error ? e.message : 'Sharing failed.'); }
-    finally { setBusy(false); }
-  }
   async function copyResult() {
-    try { await navigator.clipboard.writeText(shareText); setNote('Copied.'); }
+    if (!view?.shareText) return;
+    setShowShareText(true);
+    try { await navigator.clipboard.writeText(view.shareText); setNote('Copied.'); }
     catch { setNote('Select the text to copy it.'); }
   }
   async function subscribe() {
@@ -233,14 +221,9 @@ export function App() {
             {view.league.you && !view.league.top.some(e => e.you) && <p className="small">You: {fmt(view.league.you.points)} pts{view.league.you.rank ? ` · #${view.league.you.rank}` : ''}</p>}
           </section>}
           {view.state === 'revealed' && <>
-            {eligible && <div className="actions">
-              {share !== 'posted' && <button className="primary" disabled={busy} onClick={() => void shareResult()}>{busy ? 'Sharing…' : 'Share result as comment'}</button>}
-              {share === 'posted' && <p className="note">Result posted to the comments.</p>}
-              {share === 'copy' && <>
-                <p className="small">Comment posting is unavailable on this account. Copy your result instead:</p>
-                <textarea readOnly rows={4} value={shareText} aria-label="Shareable result text" />
-                <button onClick={() => void copyResult()}>Copy result</button>
-              </>}
+            {eligible && view.shareText && <div className="actions">
+              <button className="primary" type="button" onClick={() => void copyResult()}>Copy result</button>
+              {showShareText && <textarea readOnly rows={4} value={view.shareText} aria-label="Shareable result text" />}
             </div>}
             {!subscribed && <button className="ghost" onClick={() => void subscribe()}>Join the community for daily questions</button>}
             {flair && !flair.optedIn && flair.text && <button className="ghost" onClick={() => void optFlair(true)}>Earn flair: {flair.text}. Opt in</button>}
@@ -252,6 +235,7 @@ export function App() {
         <footer>Question by {view.author} · One pick per day · UTC cutoff</footer>
       </>}
     {content && <Suspense fallback={null}><Community signedIn={content.signedIn} /></Suspense>}
+    <button className="ghost" type="button" onClick={() => navigateTo('https://www.reddit.com/message/compose/?to=r%2Fpick_the_rare_dev')}>Report an issue</button>
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<App />);
