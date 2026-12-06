@@ -5,6 +5,12 @@ import { expect, test, vi } from 'vitest';
 import type { View } from '../shared/contracts';
 
 const mounted = vi.hoisted(() => ({ root: undefined as Root | undefined }));
+const devvit = vi.hoisted(() => ({
+  context: { subredditName: 'pick_the_rare_other' },
+  navigateTo: vi.fn(),
+  showShareSheet: vi.fn(),
+}));
+vi.mock('@devvit/web/client', () => devvit);
 vi.mock('react-dom/client', async importOriginal => {
   const client = await importOriginal<typeof import('react-dom/client')>();
   return { ...client, createRoot: (node: HTMLElement) => (mounted.root = client.createRoot(node)) };
@@ -35,6 +41,10 @@ test('the optional prediction appears after a local pick, without casting a vote
     expect(globalThis.document.querySelector('fieldset legend')?.textContent).toBe('Optional: which will be most popular?');
     expect(lock?.disabled).toBe(false);
     expect(fetch.mock.calls).toEqual([['/api/init']]);
+    const report = [...globalThis.document.querySelectorAll('button')].find(button => button.textContent === 'Report an issue');
+    expect(report).toBeDefined();
+    report?.click();
+    expect(devvit.navigateTo).toHaveBeenCalledWith('https://www.reddit.com/message/compose/?to=r%2Fpick_the_rare_other');
   } finally {
     await act(async () => mounted.root?.unmount());
     globalThis.document.body.replaceChildren();

@@ -103,7 +103,7 @@ const serverHttp = createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/')) return await sendApi(req, res);
     if (url.pathname === '/preview-context.js') {
       res.writeHead(200, { 'content-type': 'text/javascript' });
-      return res.end(`globalThis.devvit=Object.assign(globalThis.devvit||{},{context:${JSON.stringify({ postId, postData })}})`);
+      return res.end(`globalThis.devvit=Object.assign(globalThis.devvit||{},{context:${JSON.stringify({ postId, postData, subredditName })}})`);
     }
     const name = url.pathname === '/' ? 'splash.html' : url.pathname.slice(1).replace(/\.\./g, '');
     let body = await readFile(join(clientDir, name));

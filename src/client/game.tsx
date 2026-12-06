@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import type { InitResponse } from '../shared/contracts';
 import { roundLoadState } from '../shared/loadState';
 import type { Choice } from '../shared/rules';
-import { navigateTo, showShareSheet } from '@devvit/web/client';
+import { context, navigateTo, showShareSheet } from '@devvit/web/client';
 import { track } from './lib/track';
 import { sfx } from './lib/sfx';
 import { TodayRound } from './todayRound';
@@ -28,6 +28,13 @@ function Countdown({ deadline, onCheckReveal }: { deadline: number; onCheckRevea
   return <p className="countdown" role="timer" aria-label={onCheckReveal ? 'Time until voting closes' : 'Time until the next question'}>
     {onCheckReveal ? 'Voting closes in ' : 'Next question in '}<b>{h}:{String(m).padStart(2, '0')}:{String(s).padStart(2, '0')}</b>
   </p>;
+}
+
+function ReportIssue() {
+  const subreddit = context?.subredditName;
+  if (!subreddit || !/^[a-z0-9_]+$/i.test(subreddit)) return null;
+  const url = `https://www.reddit.com/message/compose/?to=r%2F${subreddit}`;
+  return <button className="ghost" type="button" onClick={() => navigateTo(url)}>Report an issue</button>;
 }
 
 export function App() {
@@ -235,7 +242,7 @@ export function App() {
         <footer>Question by {view.author} · One pick per day · UTC cutoff</footer>
       </>}
     {content && <Suspense fallback={null}><Community signedIn={content.signedIn} /></Suspense>}
-    <button className="ghost" type="button" onClick={() => navigateTo('https://www.reddit.com/message/compose/?to=r%2Fpick_the_rare_dev')}>Report an issue</button>
+    <ReportIssue />
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<App />);
