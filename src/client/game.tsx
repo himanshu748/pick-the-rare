@@ -8,6 +8,7 @@ import { context, navigateTo, showShareSheet } from '@devvit/web/client';
 import { track } from './lib/track';
 import { sfx } from './lib/sfx';
 import { TodayRound } from './todayRound';
+import { EXAMPLE_REVEAL, exampleRevealResult } from '../shared/exampleReveal';
 const Community = lazy(() => import('./community'));
 const letters = ['A', 'B', 'C', 'D'];
 const fmt = (points: number) => (points / 100).toFixed(2);
@@ -35,6 +36,46 @@ function ReportIssue() {
   if (!subreddit || !/^[a-z0-9_]+$/i.test(subreddit)) return null;
   const url = `https://www.reddit.com/message/compose/?to=r%2F${subreddit}`;
   return <button className="ghost" type="button" onClick={() => navigateTo(url)}>Report an issue</button>;
+}
+
+function Distribution({ counts, answers, you, label, total: givenTotal }: { counts: readonly number[]; answers: readonly string[]; you?: number | undefined; label: string; total?: number | undefined }) {
+  const maxCount = Math.max(...counts, 1);
+  const minCount = counts.length ? Math.min(...counts) : 0;
+  const total = givenTotal ?? (counts.reduce((a, b) => a + b, 0) || 1);
+  return <div role="table" aria-label={label}>
+    {counts.map((n, i) => {
+      const pct = Math.round((n * 100) / total);
+      const rarest = n === minCount;
+      return <div className={rarest ? 'result is-rarest' : 'result'} key={i} role="row">
+        <span className="result-label" role="cell">
+          {letters[i]} · {answers[i]}
+          {rarest && <b className="rarest-badge">RAREST</b>}
+          {you === i && <b className="you">YOU</b>}
+        </span>
+        <meter role="cell" min={0} max={maxCount} value={n} aria-label={`${letters[i]}: ${n} of ${total} votes (${pct}%)`} />
+        <b className="result-count" role="cell">{pct}% ({n})</b>
+      </div>;
+    })}
+  </div>;
+}
+
+/** Read-only walkthrough of the end card with fixed illustrative numbers. Nothing is sent or stored. */
+function ExampleReveal() {
+  const [open, setOpen] = useState(false);
+  const ex = EXAMPLE_REVEAL;
+  const res = exampleRevealResult();
+  return <div className="example-reveal">
+    <button className="ghost" type="button" aria-expanded={open} onClick={() => setOpen(v => !v)}>
+      {open ? 'Hide example reveal' : 'See how a reveal works (example)'}
+    </button>
+    {open && <section className="endcard example" aria-label="Example reveal, not real votes">
+      <p className="example-badge">{ex.label}</p>
+      <p>If {res.total} people had played and you picked {letters[ex.pick]} while predicting {letters[ex.prediction]}:</p>
+      <Distribution counts={ex.counts} answers={ex.answers} you={ex.pick} label="Example distribution, not real votes" />
+      <p className="score">{fmt(res.points)} <small>points</small></p>
+      <p className="small">{fmt(res.base)} for the share of players who chose differently, plus {fmt(res.bonus)} for predicting the most popular answer. Today’s real numbers appear after midnight UTC once at least 10 people play.</p>
+    </section>}
+  </div>;
 }
 
 export function App() {
@@ -207,6 +248,7 @@ export function App() {
             <p>The crowd is still deciding. Results reveal after midnight UTC.</p>
             <Countdown deadline={deadline} onCheckReveal={() => void load()} />
             <p className="small">Sealed illustration · no live vote data</p>
+            <ExampleReveal />
             <p className="small">Need 10 players for scoring — send this post to a friend. Want tomorrow’s crowd? Suggest a question below.</p>
             <button className="primary" disabled={busy} onClick={() => void sharePost()}>{busy ? 'Opening…' : 'Share this post'}</button>
           </section>}
@@ -215,30 +257,11 @@ export function App() {
             {(view.total ?? 0) < 10 ? <>
               <h2>Too few players today.</h2>
               <p>{view.total} participants. Participation counts; competitive scores need at least ten players.</p>
+              <ExampleReveal />
             </> : <>
               <h2>The crowd has spoken.</h2>
               <p>{view.total} participants</p>
-              <div role="table" aria-label="Final distribution">
-                {(() => {
-                  const counts = view.counts ?? [];
-                  const maxCount = Math.max(...counts, 1);
-                  const minCount = counts.length ? Math.min(...counts) : 0;
-                  const total = view.total ?? 1;
-                  return counts.map((n, i) => {
-                    const pct = Math.round((n * 100) / total);
-                    const rarest = n === minCount;
-                    return <div className={rarest ? 'result is-rarest' : 'result'} key={i} role="row">
-                      <span className="result-label" role="cell">
-                        {letters[i]} · {view.answers[i]}
-                        {rarest && <b className="rarest-badge">RAREST</b>}
-                        {r?.choice === i && <b className="you">YOU</b>}
-                      </span>
-                      <meter role="cell" min={0} max={maxCount} value={n} aria-label={`${letters[i]}: ${n} of ${total} votes (${pct}%)`} />
-                      <b className="result-count" role="cell">{pct}% ({n})</b>
-                    </div>;
-                  });
-                })()}
-              </div>
+              <Distribution counts={view.counts ?? []} answers={view.answers} you={r?.choice} total={view.total ?? 1} label="Final distribution" />
               {res?.eligible && <>
                 <p className="score">{fmt(res.points!)} <small>points</small></p>
                 {view.percentile !== undefined && <p>You scored higher than {view.percentile}% of the field.</p>}
