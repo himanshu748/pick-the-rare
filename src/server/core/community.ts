@@ -8,6 +8,7 @@ import { ukey } from './progress';
 import { seedBank } from './seedBank';
 import { context } from '@devvit/web/server';
 import { playtestPool, privatePlaytestSubreddit } from './playtestBank';
+import { productionBank } from './productionBank';
 
 const DAY = 86400000;
 const QUEUE = 'cc:v1:queue';
@@ -216,7 +217,7 @@ async function frozenOrder(redis: RedisClient, monday: string): Promise<string[]
 // Materializes each unscheduled day of the week. Ballot-frozen candidates rank
 // first; questions approved after the freeze follow in approval order so a
 // moderator reschedule can still fill empty days.
-export type SchedulePools = { seeds?: readonly Question[]; playtest?: readonly Question[] };
+export type SchedulePools = { production?: readonly Question[]; seeds?: readonly Question[]; playtest?: readonly Question[] };
 
 export async function ensureWeekSchedule(redis: RedisClient, monday: string, pools: SchedulePools = {}): Promise<void> {
   const order = await frozenOrder(redis, monday);
@@ -244,7 +245,8 @@ export async function ensureWeekSchedule(redis: RedisClient, monday: string, poo
       const playtest = context.subredditName?.toLowerCase() === privatePlaytestSubreddit
         ? pools.playtest ?? playtestPool.playable
         : [];
-      for (const candidate of [...seeds, ...playtest]) {
+      const production = pools.production ?? productionBank.playable;
+      for (const candidate of [...production, ...seeds, ...playtest]) {
         if (candidate.tier !== want) continue;
         const key = claimedKey(candidate.id);
         const existing = await redis.get(key);

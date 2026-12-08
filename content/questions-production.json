@@ -1,0 +1,5 @@
+{
+  "label": "PRODUCTION",
+  "note": "Human-authored production questions only. AI-assisted playtest drafts stay in content/playtest_questions.json and must not be copied here.",
+  "records": []
+}

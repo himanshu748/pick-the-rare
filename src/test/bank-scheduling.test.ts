@@ -12,7 +12,28 @@ const DAY = 86400000;
 const monday = '2026-12-14';
 const fixture = checkBank(JSON.parse(readFileSync('src/test/fixtures/bank.fixture.json', 'utf8'))).playable;
 const playtest = checkBank(JSON.parse(readFileSync('content/playtest_questions.json', 'utf8'))).playable;
+const production = [{
+  id: 'production-test-1',
+  question: 'Synthetic production preference fixture?',
+  answers: ['Alpha', 'Beta', 'Gamma', 'Delta'],
+  author: 'PRODUCTION TEST FIXTURE',
+  tier: 1,
+  approved: true,
+}];
 const dayAt = (offset: number) => new Date(utcDay(monday) + offset * DAY).toISOString().slice(0, 10);
+
+privateTest('production bank questions are preferred over seed and playtest pools', async () => {
+  await ensureWeekSchedule(redis, monday, { production, seeds: fixture, playtest });
+  const scheduled = await scheduledQuestion(redis, monday);
+  expect(scheduled && scheduled !== 'none' && scheduled.id).toBe('production-test-1');
+  expect(scheduled && scheduled !== 'none' && scheduled.author).toBe('PRODUCTION TEST FIXTURE');
+});
+
+otherTest('production bank questions are available outside the private playtest subreddit', async () => {
+  await ensureWeekSchedule(redis, monday, { production, seeds: [], playtest });
+  const scheduled = await scheduledQuestion(redis, monday);
+  expect(scheduled && scheduled !== 'none' && scheduled.id).toBe('production-test-1');
+});
 
 privateTest('scheduling uses a fixture seed when no community question exists and credits its author', async () => {
   await ensureWeekSchedule(redis, monday, { seeds: fixture, playtest: [] });
