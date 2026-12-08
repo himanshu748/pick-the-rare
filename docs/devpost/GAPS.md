@@ -26,6 +26,8 @@ Audit of what a first-time player or reviewer hits in the first 30 seconds of op
 
 Because Pick the Rare enforces two real game-integrity rules—(a) counts remain strictly sealed until UTC midnight, and (b) competitive scoring unlocks only at 10+ participants—a judge opening today's live post locks one choice, sees a sealed receipt (`C is locked. Come back after midnight UTC`), and even on an archived low-turnout playtest post sees only `"Too few players today"`. They never get to experience the emotional payoff: the crowd distribution chart, rarity score, +5.00 bonus call, Contrarian streak, and weekly league.
 
+**Update (Dec 8):** A smaller version shipped: the splash screen has a "See an example reveal" link that shows a static, read-only sample round labelled "Example, not real votes" (2×2 answers, percentage bars, RAREST badge). It uses no server calls and no real data. The interactive tour below is still only a proposal.
+
 #### Proposed solution (design only — NOT shipped in this PR)
 
 Ship a **Read-Only "See How a Reveal Works" Sample Tour** (plus a pinned showcase post on the demo subreddit), strictly isolated from live round state and scoring:
@@ -42,6 +44,6 @@ Ship a **Read-Only "See How a Reveal Works" Sample Tour** (plus a pinned showcas
 
 ### 2. Other remaining gaps
 
-2. **Production question bank (`content/seed_questions.json`) still contains 60 placeholder TODO records:** Live rounds on `r/pick_the_rare_dev` currently rely on the labeled 14-question `content/playtest_questions.json` bank. Replacing the 60 placeholder entries with human-authored questions across all 7 difficulty tiers and running `npm run bank:check` is needed before broader subreddit launch.
+2. **Production question bank (`content/seed_questions.json`) still contains 60 placeholder TODO records (0 playable):** Live rounds on `r/pick_the_rare_dev` currently rely on the labeled 25-question AI-drafted `content/playtest_questions.json` bank. Replacing the 60 placeholder entries with human-authored questions across all 7 difficulty tiers and running `npm run bank:check` is needed before broader subreddit launch.
 3. **Keyboard shortcuts (`1`–`4`, `Enter`) don't yet support selecting the optional prediction (`A`–`D`):** After picking an answer with `1`–`4`, keyboard users must Tab to the prediction row instead of pressing `A`/`B`/`C`/`D` or `S` to skip.
 4. **No visual feedback after locking a choice while waiting for tomorrow:** Beyond suggesting a community question, adding a one-click **"Browse past reveals"** link to recent closed subreddit posts would keep newly hooked players engaged right after locking their first pick.
