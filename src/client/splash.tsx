@@ -16,16 +16,17 @@ export function Splash() {
     <header><span className="mark" aria-hidden="true">◧</span><strong>Pick the Rare</strong>
       {data.dayNumber ? <span className="edition">DAY {data.dayNumber}</span> : null}
     </header>
-    <p className="eyebrow">ONE CHOICE. EVERY DAY.</p>
-    <h1>{data.question ?? 'Think outside the crowd.'}</h1>
-    <p>{archived ? 'Voting is closed. Open this round to see its result.' : 'Four answers. Pick the least popular. Find out after midnight UTC.'}</p>
-    <div className="cta">
-      {archived && <TodayRound />}
-      <button className={archived ? 'ghost' : 'primary'} onClick={event => requestExpandedMode(event.nativeEvent, 'game')}>{archived ? 'Open past round' : 'Open the question'}</button>
-      {!archived && <span className="ghosthand" aria-hidden="true">👆</span>}
-    </div>
-    {!archived && <p className="small">Inside: play today and suggest future questions for review.</p>}
-    {data.playtest ? <p className="small">Labeled playtest question</p> : null}
+    <section className="splash-card">
+      <p className="eyebrow">ONE CHOICE. EVERY DAY.</p>
+      <h1>{data.question ?? 'Think outside the crowd.'}</h1>
+      <p>{archived ? 'Voting is closed. Open this round to see its result.' : 'Four answers. Pick the least popular. Find out after midnight UTC.'}</p>
+      <div className="cta">
+        {archived && <TodayRound />}
+        <button className={archived ? 'ghost' : 'primary'} onClick={event => requestExpandedMode(event.nativeEvent, 'game')}>{archived ? 'Open past round' : 'Open the question'}</button>
+      </div>
+      {!archived && <p className="small">Inside: lock today’s pick, predict the #1 answer for a +5.00 bonus, and vote on next week’s community questions.</p>}
+      {data.playtest ? <p className="small">Labeled playtest question</p> : null}
+    </section>
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<Splash />);

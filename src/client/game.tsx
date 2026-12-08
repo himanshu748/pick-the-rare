@@ -182,14 +182,15 @@ export function App() {
         {view.state === 'skipped' && <section><p>This day was skipped by the moderators. It is neutral for scores, streaks and leagues.</p><Countdown deadline={deadline} /></section>}
         {view.state !== 'skipped' && <>
           {view.state === 'open' && !r && <p>Pick the answer you think the fewest people will choose. The vote counts stay hidden until the reveal.</p>}
-          <div className="choices">{([0, 1, 2, 3] as const).map(i =>
+          {!(view.state === 'revealed' && (view.total ?? 0) >= 10) && <div className="choices">{([0, 1, 2, 3] as const).map(i =>
             <button key={i} disabled={busy || !!r || view.state !== 'open'} aria-pressed={(r?.choice ?? pick) === i} onClick={() => choose(i)}>
               <span>{letters[i]}</span>{view.answers[i]}
             </button>)}
-          </div>
+          </div>}
           {!r && view.state === 'open' && <>
             {pick !== null && <fieldset disabled={busy}>
               <legend>Optional: which will be most popular?</legend>
+              <p className="small pred-hint">+5.00 bonus points if you predict the crowd’s #1 answer.</p>
               <div className="prediction">{([0, 1, 2, 3] as const).map(i =>
                 <button key={i} aria-label={`Predict ${letters[i]}: ${view.answers[i]}`} aria-pressed={prediction === i} onClick={() => setPrediction(i)}>{letters[i]}</button>)}
                 <button aria-pressed={prediction === null} onClick={() => setPrediction(null)}>Skip</button>
@@ -218,11 +219,25 @@ export function App() {
               <h2>The crowd has spoken.</h2>
               <p>{view.total} participants</p>
               <div role="table" aria-label="Final distribution">
-                {view.counts?.map((n, i) => <div className="result" key={i} role="row">
-                  <span role="cell">{letters[i]} · {view.answers[i]}{r?.choice === i && <b className="you">YOU</b>}</span>
-                  <meter role="cell" min={0} max={Math.max(...(view.counts ?? [1]))} value={n} aria-label={`${letters[i]}: ${n} of ${view.total} votes`} />
-                  <b role="cell">{n}</b>
-                </div>)}
+                {(() => {
+                  const counts = view.counts ?? [];
+                  const maxCount = Math.max(...counts, 1);
+                  const minCount = counts.length ? Math.min(...counts) : 0;
+                  const total = view.total ?? 1;
+                  return counts.map((n, i) => {
+                    const pct = Math.round((n * 100) / total);
+                    const rarest = n === minCount;
+                    return <div className={rarest ? 'result is-rarest' : 'result'} key={i} role="row">
+                      <span className="result-label" role="cell">
+                        {letters[i]} · {view.answers[i]}
+                        {rarest && <b className="rarest-badge">RAREST</b>}
+                        {r?.choice === i && <b className="you">YOU</b>}
+                      </span>
+                      <meter role="cell" min={0} max={maxCount} value={n} aria-label={`${letters[i]}: ${n} of ${total} votes (${pct}%)`} />
+                      <b className="result-count" role="cell">{pct}% ({n})</b>
+                    </div>;
+                  });
+                })()}
               </div>
               {res?.eligible && <>
                 <p className="score">{fmt(res.points!)} <small>points</small></p>
