@@ -11,6 +11,7 @@ Reddit polls usually reward consensus: everyone sees the leading bar and piles o
 - **One sealed dilemma every day:** Open today's Interactive Post, read the four-answer question, and pick the option you think the **fewest** Redditors will choose. Once you pick, an optional bonus prompt invites you to also call the **most popular** answer for **+5.00** bonus points—combining contrarian instinct with reading the mainstream.
 - **Strictly sealed until UTC midnight:** Locking your choice writes an immutable receipt and displays a blurred sealed-ballot card with a live countdown. Zero vote counts or percentages ever leave the server before finalization, eliminating bandwagon bias.
 - **Dramatic next-day reveal & dual streaks:** After midnight UTC (once at least 10 players have participated so scores are meaningful), the post flips into the reveal: percentage-and-count bar charts highlighting the rarest winner, your integer rarity score (`100 × (1 − share)` plus prediction bonus), field percentile, a **Play streak** (with one grace miss per rolling week), a **Contrarian streak** for consecutive rarest hits, weekly league standings, opt-in streak flair, and a spoiler-free copyable share summary.
+- **Example reveal on the post itself:** The post's first screen has a "See an example reveal" link. It opens a read-only sample round, clearly labelled **"Example, not real votes"**, with the 2×2 answer cards, percentage bars and the RAREST badge, so you can see what the midnight payoff looks like before you vote. It sends nothing to the server and does not touch any real round, score or streak.
 - **Community-written question pipeline:** Right inside any round, players can support candidates on next week's hidden-tally community ballot or submit their own four-option questions with live validation (`draftIssues`), feeding a built-in moderator approval queue and weekly tier scheduler (easiest Monday → trickiest Sunday).
 
 ## How we built it
@@ -32,9 +33,15 @@ Reddit polls usually reward consensus: everyone sees the leading bar and piles o
 
 ## What's next for Pick the Rare
 
-- **Instant archived-reveal tour for first-time players:** Surface a read-only completed example round right inside the game so newcomers immediately feel the midnight reveal payoff before waiting 24 hours.
+- **Human-written production questions:** Replace the 60 placeholder records in the production bank with human-authored questions across all seven difficulty tiers.
 - **Hand-authored seasonal question packs:** Curate themed weekly arcs (cities, food dilemmas, sci-fi catches) alongside top-voted community submissions.
 - **Subreddit "crowd personality" recaps:** Weekly Sunday summaries showing the wildest consensus swings and biggest contrarian upsets across the week.
+
+## About the questions (plain facts)
+
+- **Production seeds:** `content/seed_questions.json` has 60 records. All 60 are placeholder TODOs that are not approved, so **0 production seeds are playable** today (`npm run bank:check` reports Playable: 0, Rejected: 60).
+- **Demo questions:** The rounds on r/pick_the_rare_dev use a separate playtest bank, `content/playtest_questions.json`. It has 25 questions, and every one is labelled in the code as an **"AI-assisted playtest draft"**. They are drafts, not human-authored, and run only in the demo subreddit. They have not been approved for production.
+- **Turnout:** A full scored reveal needs at least 10 players in a round. A multiplayer scored reveal on the live post has not been verified yet; below 10 players the post shows "Too few players today." The example reveal above exists so you can see the result screen anyway.
 
 ## Built with
 
